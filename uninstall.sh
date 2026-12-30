@@ -1,10 +1,12 @@
 #!/bin/sh
-# macOS App Uninstaller - POSIX /bin/sh  (v2.2)
+# macOS App Uninstaller - POSIX /bin/sh  (v2.3)
 #
 # Accesso completo al disco (FDA):
 #   con --delete lo script richiede che il terminale abbia l'Accesso completo al disco;
-#   se manca mostra un popup e si ferma. A fine esecuzione (anche su errore o Ctrl+C)
-#   il permesso viene SEMPRE revocato con tccutil, salvo --keep-fda.
+#   se manca mostra un popup e apre le Impostazioni. Tu attivi l'interruttore ed esci dal
+#   terminale: lo script lo riapre e rilancia lo stesso comando (Terminale e iTerm2).
+#   A fine --delete (anche su errore o Ctrl+C) il permesso viene revocato con tccutil,
+#   salvo --keep-fda. Il dry-run non tocca il permesso.
 #
 # Uso:
 #   ./uninstall.sh "NomeApp"                      # dry-run (default, non cancella nulla)
@@ -38,7 +40,12 @@ TAB="$(printf '\t')"
 log(){ printf '%s\n' "$*" >&2; }
 vlog(){ [ "$VERBOSE" -eq 1 ] || return 0; log "$*"; }
 die(){ log "Errore: $*"; exit 1; }
-usage(){ /usr/bin/sed -n '2,28p' "$0" | /usr/bin/sed 's/^# \{0,1\}//'; }
+usage(){ /usr/bin/sed -n '2,27p' "$0" | /usr/bin/sed 's/^# \{0,1\}//'; }
+
+# Argomenti originali, già tra apici: servono per rilanciare lo stesso comando
+quote(){ printf "'%s'" "$(printf '%s' "$1" | /usr/bin/sed "s/'/'\\\\''/g")"; }
+ORIG_ARGS=""
+for a in "$@"; do ORIG_ARGS="$ORIG_ARGS $(quote "$a")"; done
 
 # --- Argomenti ---
 while [ $# -gt 0 ]; do
@@ -118,14 +125,77 @@ has_fda(){
 
 FDA_PANE="x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
 
+# PID dell'app terminale: risale i processi padre fino a Terminale/iTerm2
+term_pid(){
+  case "$(term_bundle_id 2>/dev/null)" in
+    com.apple.Terminal)    want="Terminal" ;;
+    com.googlecode.iterm2) want="iTerm2" ;;
+    *) return 1 ;;
+  esac
+  tp=$$
+  while [ -n "$tp" ] && [ "$tp" -gt 1 ]; do
+    tc="$(/bin/ps -o comm= -p "$tp" 2>/dev/null)"
+    if [ "${tc##*/}" = "$want" ]; then printf '%s' "$tp"; return 0; fi
+    tp="$(/bin/ps -o ppid= -p "$tp" 2>/dev/null | /usr/bin/tr -d ' ')"
+  done
+  return 1
+}
+
+RESUME_WAIT=600         # secondi di attesa della chiusura del terminale
+PENDING="${TMPDIR:-/tmp}/uninstall_resume.$(/usr/bin/id -u)"
+
+# Prepara il rilancio: un processo staccato aspetta che il terminale si chiuda,
+# poi lo riapre con lo stesso comando. Vale solo l'ultima richiesta.
+schedule_resume(){  # $1 = PID del terminale, $2 = bundle ID
+  [ -x /usr/bin/perl ] || return 1
+  sd="$(cd "$(dirname "$0")" 2>/dev/null && pwd)" || return 1
+  [ -f "$sd/$(basename "$0")" ] || return 1
+  rd="$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/uninstall_resume.XXXXXX")" || return 1
+
+  {
+    printf '#!/bin/sh\n'
+    printf 'cd %s || exit 1\n' "$(quote "$(pwd)")"
+    printf '/bin/rm -rf %s\n' "$(quote "$rd")"
+    printf 'exec /bin/sh %s%s\n' "$(quote "$sd/$(basename "$0")")" "$ORIG_ARGS"
+  } > "$rd/riprendi.command" || return 1
+
+  /bin/cat > "$rd/attendi.sh" <<'WAITER' || return 1
+#!/bin/sh
+# $1 PID terminale, $2 bundle ID, $3 cartella temporanea, $4 file "pending", $5 secondi
+n=0
+while kill -0 "$1" 2>/dev/null; do
+  if [ "$n" -ge "$5" ] || [ "$(/bin/cat "$4" 2>/dev/null)" != "$3" ]; then
+    /bin/rm -rf "$3"; exit 0
+  fi
+  sleep 1; n=$((n+1))
+done
+[ "$(/bin/cat "$4" 2>/dev/null)" = "$3" ] || { /bin/rm -rf "$3"; exit 0; }
+/bin/rm -f "$4"
+sleep 2
+/usr/bin/open -b "$2" "$3/riprendi.command"
+WAITER
+
+  /bin/chmod 700 "$rd/riprendi.command" "$rd/attendi.sh" || return 1
+  printf '%s' "$rd" > "$PENDING" || return 1
+  # setsid: così il processo sopravvive alla chiusura del terminale
+  /usr/bin/perl -e 'use POSIX (); my $k = fork; exit 1 unless defined $k; exit 0 if $k; POSIX::setsid(); exec @ARGV' \
+    /bin/sh "$rd/attendi.sh" "$1" "$2" "$rd" "$PENDING" "$RESUME_WAIT" </dev/null >/dev/null 2>&1
+}
+
 require_fda(){
   has_fda && return 0
   tn="$(term_app_name)"
+  tpid="$(term_pid)" || tpid=""
+  if [ -n "$tpid" ]; then
+    step3="3. Esci da $tn (Cmd+Q) entro 10 minuti: lo riapro io e rilancio lo stesso comando."
+  else
+    step3="3. Esci da $tn (Cmd+Q), riaprilo e rilancia lo script."
+  fi
   msg="Per cancellare i dati delle app, $tn ha bisogno dell'Accesso completo al disco.
 
 1. Impostazioni > Privacy e sicurezza > Accesso completo al disco
 2. Attiva $tn (se non c'è, aggiungilo con +)
-3. Esci da $tn (Cmd+Q), riaprilo e rilancia lo script.
+$step3
 
 Alla fine lo script toglierà il permesso da solo."
   log ""
@@ -137,8 +207,17 @@ Alla fine lo script toglierà il permesso da solo."
           -e 'return button returned of result' \
           -e 'end run' "$msg" 2>/dev/null)" || btn=""
   if [ "$btn" = "Apri Impostazioni" ]; then
+    if [ -n "$tpid" ]; then
+      if schedule_resume "$tpid" "$(term_bundle_id)"; then
+        log ""
+        log "In attesa: attiva $tn nelle Impostazioni, poi esci da $tn con Cmd+Q."
+      else
+        log "Rilancio automatico non riuscito: dopo aver riaperto $tn rilancia tu il comando."
+      fi
+    fi
     /usr/bin/open "$FDA_PANE" >/dev/null 2>&1 || true
   fi
+  if [ "$btn" != "Apri Impostazioni" ]; then /bin/rm -f "$PENDING"; fi
   exit 3
 }
 
@@ -178,11 +257,11 @@ trap 'exit 130' INT TERM
 
 if [ "$DELETE" -eq 1 ]; then
   require_fda
+  # Da qui in poi il permesso viene revocato a fine script, qualunque cosa succeda
+  FDA_REVOKE=1
 elif ! has_fda; then
   log "Nota: senza Accesso completo al disco il dry-run può non vedere tutto (es. l'app nel Cestino)."
 fi
-# Da qui in poi il permesso viene revocato a fine script, qualunque cosa succeda
-FDA_REVOKE=1
 
 # C'è un terminale per chiedere conferma? (lo stdin del ciclo è il file dei candidati)
 HAS_TTY=0

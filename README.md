@@ -32,20 +32,15 @@ Di default è in **dry-run**: mostra cosa cancellerebbe senza toccare nulla.
 Per cancellare i Container delle app macOS richiede che il terminale abbia l'*Accesso completo al disco*.
 Lo script lo gestisce come un permesso **temporaneo**:
 
-1. **All'avvio con `--delete`** controlla se il terminale ha il permesso. Se manca mostra un popup
-   (con pulsante *Apri Impostazioni*) e **si ferma** (exit 3) senza toccare nulla.
-2. **A fine esecuzione** — anche in caso di errore o Ctrl+C — lo revoca con
-   `tccutil reset SystemPolicyAllFiles <terminale>`. Il terminale sparisce dalla lista: la volta dopo va
-   riaggiunto con **+**. Per tenerlo: `--keep-fda`.
+1. **All'avvio con `--delete`** controlla se il terminale ha il permesso. Se manca mostra un popup:
+   con *Apri Impostazioni* si apre il pannello giusto.
+2. **Attivi l'interruttore** del terminale (se non c'è, aggiungilo con **+**) ed esci con **Cmd+Q**.
+   macOS non permette a nessuno script di attivarlo da solo.
+3. **Lo script riapre il terminale e rilancia lo stesso comando** (solo Terminale e iTerm2, entro 10 minuti).
+4. **A fine `--delete`**, anche in caso di errore o Ctrl+C, revoca il permesso con
+   `tccutil reset SystemPolicyAllFiles <terminale>`. Per tenerlo: `--keep-fda`.
 
-Flusso consigliato:
-```sh
-./uninstall.sh "NomeApp"            # dry-run, non serve il permesso
-# Impostazioni > Privacy e sicurezza > Accesso completo al disco > attiva Terminale, Cmd+Q e riapri
-./uninstall.sh "NomeApp" --delete   # cancella e alla fine revoca il permesso
-```
-Attenzione: anche il dry-run revoca il permesso alla fine. Se lo dai prima del dry-run, usa `--keep-fda`
-oppure passa subito a `--delete`.
+Il dry-run non richiede il permesso e non lo revoca.
 
 Terminali riconosciuti: Terminale, iTerm2, Ghostty, Warp, Visual Studio Code. Con un altro terminale lo
 script avvisa e il permesso va tolto a mano.
@@ -85,6 +80,10 @@ Saved Application State, Application Scripts, Logs, WebKit, Cookies, LaunchAgent
   `3` manca l'Accesso completo al disco.
 
 ## Changelog
+
+### v2.3
+- Dopo aver attivato il permesso e chiuso il terminale, lo script lo riapre e rilancia da solo lo stesso comando.
+- Il dry-run non revoca più l'Accesso completo al disco: lo fa solo `--delete`.
 
 ### v2.2
 - Con `--delete` richiede l'Accesso completo al disco: se manca, popup con link alle Impostazioni e stop.

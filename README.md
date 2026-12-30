@@ -3,7 +3,28 @@
 Script POSIX `/bin/sh` che rimuove un'app macOS e i suoi residui (preferenze, cache, container, LaunchAgent/Daemon, helper…).
 Di default è in **dry-run**: mostra cosa cancellerebbe senza toccare nulla.
 
-## Uso
+> **In prova.** Cancella file: controlla sempre l'elenco e aspetta qualche giorno prima di svuotare il Cestino.
+> Per antivirus, VPN e app con estensioni di sistema usa il disinstallatore ufficiale. Nessuna garanzia.
+
+## Estirpa, l'app con finestra
+
+![Ricerca dei resti orfani, con dati di esempio](immagini/resti-orfani.png)
+
+Scegli un'app o trascinala nella finestra: al centro compare il suo ologramma, attorno i residui come archi
+su due anelli (interno `~/Library`, esterno `/Library`), più lunghi se pesano di più.
+Le app si scelgono dal cilindro o dall'alveare, dove le più pesanti stanno al centro.
+Decidi cosa togliere e tieni premuto **Estirpa**. Sotto usa sempre `uninstall.sh`.
+
+```sh
+./app/crea-app.sh     # compila e installa Estirpa.app in /Applications
+```
+
+Servono gli strumenti da riga di comando di Apple (`xcode-select --install`) e macOS 12 o successivo.
+I dati vanno nel Cestino, in una cartella con i percorsi originali; cache e log vengono cancellati.
+Per un'app già eliminata, scrivine il nome nella ricerca e premi **Cerca i resti**.
+L'Accesso completo al disco va dato a **Estirpa**, non al Terminale. Dopo ogni ricompilazione va dato di nuovo.
+
+## Uso da Terminale
 
 > Lancialo **senza `sudo`**: chiede la password da solo quando serve (file in `/Library`).
 > Con `sudo` `$HOME` diventa `/var/root` e i residui in `~/Library` non verrebbero trovati.
@@ -24,6 +45,13 @@ Di default è in **dry-run**: mostra cosa cancellerebbe senza toccare nulla.
 | `--bundle-id ID` | Usa questo bundle ID |
 | `--keep-fda` | Non revoca a fine script l'Accesso completo al disco |
 | `--verbose`, `-v` | Output dettagliato |
+| `--orphans` | Trova da solo i resti di app che non ci sono più |
+| `--leftovers` | L'app non c'è più: cerca solo i resti |
+| `--trash` | Sposta i dati nel Cestino invece di cancellarli (cache e log no) |
+| `--history` | Elenca le eliminazioni che si possono annullare |
+| `--restore ID` | Rimette i file al loro posto, se sono ancora nel Cestino |
+| `--porcelain` | Output per programmi (TSV su stdout), usato da Estirpa |
+| `--only FILE` | Tocca solo i percorsi elencati nel file, uno per riga, senza altre conferme |
 | `--trace` | `set -x` |
 | `--help`, `-h` | Aiuto |
 
@@ -79,7 +107,52 @@ Saved Application State, Application Scripts, Logs, WebKit, Cookies, LaunchAgent
 - Exit code: `0` ok, `1` errore di uso, `2` alcuni elementi non sono stati rimossi,
   `3` manca l'Accesso completo al disco.
 
+## Dove cerca
+
+1. Nomi che contengono il bundle ID dell'app, in tutte le cartelle di `~/Library`, `/Library` e `/var/folders`.
+2. Quello che l'app dichiara di sé: componenti interni, gruppi di dati, servizi privilegiati.
+3. Avvii automatici e comandi da Terminale che puntano all'app.
+4. `residui.tsv`: percorsi noti per oltre 4.000 app, ricavati da [Homebrew Cask](https://github.com/Homebrew/homebrew-cask) (BSD 2-Clause).
+5. Cartelle `Produttore/App` (es. `Google/Chrome`) e cartelle con il nome dell'app.
+
+I file che potrebbero servire ad altre app dello stesso produttore sono segnati *da controllare* e non vengono preselezionati.
+Non cerca nel Portachiavi, in iCloud Drive e nei tuoi documenti.
+
+Per aggiornare l'archivio: `ruby strumenti/estrai-residui.rb CARTELLA_HOMEBREW_CASK > residui.tsv`.
+
+## Resti orfani
+
+**Trova resti orfani** (o `./uninstall.sh --orphans`) cerca da solo i dati di app che non hai più. Un file è proposto solo se nessuna
+app presente sul Mac lo riconosce come suo. È *sicuro* se lo identifica l'archivio o se sta in una cartella che solo le app creano;
+è *da controllare* se hai ancora app dello stesso produttore, se è una cartella nascosta o se il programma collegato esiste ancora.
+Niente è preselezionato. Le cartelle dal nome sconosciuto non vengono elencate: non c'è modo di sapere di chi siano.
+
+## Tornare indietro
+
+Ogni eliminazione resta annotata in `~/Library/Application Support/Estirpa/storico`. Finché non svuoti il Cestino,
+**Ripristina** (o `./uninstall.sh --history` e `./uninstall.sh --restore ID`) rimette i file al loro posto.
+Non sovrascrive mai un file che esiste già. Cache, log, permessi di privacy e ricevute di installazione non tornano.
+
 ## Changelog
+
+### v2.7.1
+- Percentuale durante la ricerca, che ora è più veloce e si può interrompere.
+
+### v2.7
+- Ricerca automatica dei resti orfani (`--orphans`).
+- Corretto un percorso troppo generico nell'archivio (BetterMouse) che poteva includere le preferenze di altre app.
+
+### v2.6
+- Ripristino delle eliminazioni (`--history`, `--restore`).
+
+### v2.5
+- Ricerca dei residui riscritta (vedi *Dove cerca*).
+- `--trash` sposta i dati nel Cestino, `--leftovers` cerca i resti di un'app già eliminata.
+- Toglie anche i permessi di privacy dell'app, le ricevute di installazione e le cartelle rimaste vuote.
+
+### v2.4
+- Estirpa: app Mac con finestra, in `app/`.
+- Nuove opzioni `--porcelain` e `--only`.
 
 ### v2.3
 - Dopo aver attivato il permesso e chiuso il terminale, lo script lo riapre e rilancia da solo lo stesso comando.
@@ -110,3 +183,8 @@ Saved Application State, Application Scripts, Logs, WebKit, Cookies, LaunchAgent
 - `launchctl bootout` prima di cancellare agent/daemon; `defaults delete` per le preferenze.
 - Ricerca pkg receipts anche per nome (`Microsoft_PowerPoint`), con numero di file installati.
 - `mktemp` portabile.
+
+## Componenti di altri
+
+- `residui.tsv`: ricavato da [Homebrew Cask](https://github.com/Homebrew/homebrew-cask), licenza BSD 2-Clause (`LICENSE-homebrew-cask.txt`).
+- Carattere [Saira](https://github.com/Omnibus-Type/Saira), incluso in `app/Resources/ui/fonts.css`, licenza SIL Open Font License 1.1 (`LICENSE-Saira.txt`).

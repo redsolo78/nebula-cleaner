@@ -64,9 +64,15 @@ end
 
 root = ARGV[0] or abort "uso: estrai-residui.rb CARTELLA_HOMEBREW_CASK"
 rows = []
+failed = []
+$stdout.set_encoding("UTF-8")
 Dir[File.join(root, "Casks/**/*.rb")].sort.each do |file|
   token = File.basename(file, ".rb")
-  tree = Ripper.sexp(File.read(file)) or next
+  tree = Ripper.sexp(File.read(file, encoding: "UTF-8"))
+  unless tree
+    failed << token
+    next
+  end
   apps, ids, paths = [], [], []
   commands(tree).each do |name, args|
     case name
@@ -98,4 +104,6 @@ Dir[File.join(root, "Casks/**/*.rb")].sort.each do |file|
   end
 end
 puts "# Residui per app, dalle ricette di Homebrew Cask. Copyright (c) 2013-present, Homebrew contributors. BSD 2-Clause, vedi LICENSE-homebrew-cask.txt"
+puts "# Aggiornato: #{Time.now.utc.strftime("%Y-%m-%d")}"
 rows.uniq.sort.each { |r| puts r.join("\t") }
+warn "Ricette non lette: #{failed.size} (#{failed.first(5).join(", ")})" unless failed.empty?

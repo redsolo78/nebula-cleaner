@@ -1,9 +1,15 @@
 # Residui per app, dalle ricette di Homebrew Cask. Copyright (c) 2013-present, Homebrew contributors. BSD 2-Clause, vedi LICENSE-homebrew-cask.txt
+# Aggiornato: 2026-12-30
 0 A.D.	0-ad	P	~/Library/Saved Application State/com.wildfiregames.0ad.savedState
 010 Editor	010-editor	ID	com.SweetScape.010Editor
 010 Editor	010-editor	P	~/.config/SweetScape
 010 Editor	010-editor	P	~/Library/Application Support/SweetScape
 010 Editor	010-editor	P	~/Library/Saved Application State/com.SweetScape.010Editor.savedState
+115Browser	115browser	P	~/Library/Application Support/115Browser
+115Browser	115browser	P	~/Library/Caches/115Browser
+115Browser	115browser	P	~/Library/Caches/org.115Browser.115Browser
+115Browser	115browser	P	~/Library/Preferences/org.115Browser.115Browser.plist
+115Browser	115browser	P	~/Library/Saved Application State/org.115Browser.115Browser.savedState
 1Password	1password	ID	com.1password.1password
 1Password	1password	P	/Library/LaunchAgents/2BUA8C4S2C.com.1password.browser-helper.plist
 1Password	1password	P	/Library/LaunchAgents/com.1password.1password-launcher.plist
@@ -697,8 +703,21 @@ AlgoApp	algoapp	P	~/Library/Preferences/com.electron.ankiapp.plist
 Algodoo	algodoo	P	~/Library/Application Support/Algodoo
 Algodoo	algodoo	P	~/Library/Preferences/se.algoryx.Algodoo.plist
 Algodoo	algodoo	P	~/Library/Saved Application State/se.algoryx.algodoo-regular.savedState
+AliWangwang	aliwangwang	P	~/Library/Application Support/AliWangwang
+AliWangwang	aliwangwang	P	~/Library/Caches/com.taobao.Aliwangwang
+AliWangwang	aliwangwang	P	~/Library/HTTPStorages/com.taobao.Aliwangwang
+AliWangwang	aliwangwang	P	~/Library/HTTPStorages/com.taobao.Aliwangwang.binarycookies
+AliWangwang	aliwangwang	P	~/Library/Preferences/com.taobao.Aliwangwang.plist
+AliWangwang	aliwangwang	P	~/Library/Saved Application State/com.taobao.Aliwangwang.savedState
+AliWangwang	aliwangwang	P	~/Library/WebKit/com.taobao.Aliwangwang
 Alifix	alifix	P	~/Library/Preferences/co.eclecticlight.Alifix.plist
 Alifix	alifix	P	~/Library/Saved Application State/co.eclecticlight.Alifix.savedState
+Aliworkbench	aliworkbench	P	~/Library/Application Support/Aliworkbench
+Aliworkbench	aliworkbench	P	~/Library/Caches/com.taobao.Aliworkbench
+Aliworkbench	aliworkbench	P	~/Library/HTTPStorages/com.taobao.Aliworkbench*
+Aliworkbench	aliworkbench	P	~/Library/Preferences/com.taobao.Aliworkbench.plist
+Aliworkbench	aliworkbench	P	~/Library/Saved Application State/com.taobao.Aliworkbench.savedState
+Aliworkbench	aliworkbench	P	~/Library/WebKit/com.taobao.Aliworkbench
 All-in-One Messenger	all-in-one-messenger	P	~/Library/Application Scripts/im.allinone.messenger
 All-in-One Messenger	all-in-one-messenger	P	~/Library/Application Support/All-in-One Messenger
 All-in-One Messenger	all-in-one-messenger	P	~/Library/Containers/im.allinone.messenger
@@ -1131,6 +1150,8 @@ AppFlowy	appflowy	P	~/Library/Application Scripts/com.appflowy.macos
 AppFlowy	appflowy	P	~/Library/Application Support/com.appflowy.appflowy.flutter
 AppFlowy	appflowy	P	~/Library/Containers/com.appflowy.macos
 AppFlowy	appflowy	P	~/Library/Preferences/com.appflowy.appflowy.flutter.plist
+AppGrid	appgrid	ID	com.sdegutis.AppGrid
+AppGrid	appgrid	P	~/Library/Preferences/com.sdegutis.AppGrid.plist
 AppGridMac	appgridmac	P	~/Library/Application Support/com.zekalogic.appgrid.app.direct
 AppGridMac	appgridmac	P	~/Library/Caches/com.zekalogic.appgrid.app.direct
 AppGridMac	appgridmac	P	~/Library/HTTPStorages/com.zekalogic.appgrid.app.direct
@@ -1461,6 +1482,9 @@ Atomic Wallet	atomic-wallet	P	~/Library/Application Support/com.apple.sharedfile
 Atomic Wallet	atomic-wallet	P	~/Library/Logs/atomic
 Atomic Wallet	atomic-wallet	P	~/Library/Preferences/io.atomicwallet.plist
 Atomic Wallet	atomic-wallet	P	~/Library/Saved Application State/io.atomicwallet.savedState
+AttacheCase	attachecase	P	~/Library/Application Scripts/dev.hibara.attachecase
+AttacheCase	attachecase	P	~/Library/Application Support/AttacheCase
+AttacheCase	attachecase	P	~/Library/Containers/dev.hibara.attachecase
 Atuin	atuin-desktop	ID	sh.atuin.app
 Atuin	atuin-desktop	P	~/Library/Application Support/sh.atuin.app
 Atuin	atuin-desktop	P	~/Library/Caches/sh.atuin.app
@@ -1583,6 +1607,33 @@ Avogadro2	avogadro	ID	cc.avogadro
 Avogadro2	avogadro	P	~/Library/Application Support/OpenChemistry/Avogadro
 Avogadro2	avogadro	P	~/Library/Preferences/org.openchemistry.Avogadro.plist
 Avogadro2	avogadro	P	~/Library/Saved Application State/cc.avogadro.savedState
+AweSun	awesun	ID	com.oray.sunlogin.macclient
+AweSun	awesun	P	/Library/Application Support/Oray/AweSun
+AweSun	awesun	P	/Library/LaunchAgents/com.oray.awesun.agent.plist
+AweSun	awesun	P	/Library/LaunchAgents/com.oray.awesun.desktopagent.plist
+AweSun	awesun	P	/Library/LaunchAgents/com.oray.awesun.helper.plist
+AweSun	awesun	P	/Library/LaunchAgents/com.oray.awesun.service.plist
+AweSun	awesun	P	/Library/LaunchAgents/com.oray.awesun.startup.plist
+AweSun	awesun	P	/Library/LaunchDaemons/com.oray.awesun.agent.plist
+AweSun	awesun	P	/Library/LaunchDaemons/com.oray.awesun.desktopagent.plist
+AweSun	awesun	P	/Library/LaunchDaemons/com.oray.awesun.helper.plist
+AweSun	awesun	P	/Library/LaunchDaemons/com.oray.awesun.plist
+AweSun	awesun	P	/Library/LaunchDaemons/com.oray.awesun.service.plist
+AweSun	awesun	P	/Library/LaunchDaemons/com.oray.awesun.startup.plist
+AweSun	awesun	P	~/AweSun
+AweSun	awesun	P	~/Library/Application Support/AweSun
+AweSun	awesun	P	~/Library/Caches/com.oray.sunlogin.macclient
+AweSun	awesun	P	~/Library/HTTPStorages/com.oray.sunlogin.macclient.binarycookies
+AweSun	awesun	P	~/Library/LaunchAgents/com.oray.awesun.agent.plist
+AweSun	awesun	P	~/Library/LaunchAgents/com.oray.awesun.desktopagent.plist
+AweSun	awesun	P	~/Library/LaunchAgents/com.oray.awesun.helper.plist
+AweSun	awesun	P	~/Library/LaunchAgents/com.oray.awesun.service.plist
+AweSun	awesun	P	~/Library/LaunchAgents/com.oray.awesun.startup.plist
+AweSun	awesun	P	~/Library/Preferences/com.oray.sunlogin.macclient.plist
+AweSun	awesun	P	~/Library/Saved Application State/com.oray.sunlogin.macclient.savedState
+AweSun	awesun	P	~/Library/WebKit/com.oray.sunlogin.macclient
+AweSun	awesun	P	~/Sunlogin Files
+AweSun	awesun	P	~/protocol_config.conf
 AyuGram	ayugram	P	~/Library/Application Support/AyuGram Desktop
 AyuGram	ayugram	P	~/Library/Saved Application State/one.ayugram.AyuGramDesktop.savedState
 Azure Data Studio	azure-data-studio	P	~/Library/Application Support/azuredatastudio
@@ -1612,6 +1663,12 @@ BBackupp	bbackupp	P	~/Library/HTTPStorages/wiki.qaq.BBackupp
 BBackupp	bbackupp	P	~/Library/HTTPStorages/wiki.qaq.BBackupp.binarycookies
 BBackupp	bbackupp	P	~/Library/Preferences/wiki.qaq.BBackupp.plist
 BBackupp	bbackupp	P	~/Library/Saved Application State/wiki.qaq.BBackupp.savedState
+BCUT	bcut	P	~/Library/Application Support/bcut
+BCUT	bcut	P	~/Library/Caches/cn.bilibili.bcut
+BCUT	bcut	P	~/Library/HTTPStorages/cn.bilibili.bcut
+BCUT	bcut	P	~/Library/Logs/bcut
+BCUT	bcut	P	~/Library/Preferences/cn.bilibili.bcut.plist
+BCUT	bcut	P	~/Library/Saved Application State/cn.bilibili.bcut.savedState
 BDInfo OSX	bdinfo	P	~/Library/Preferences/com.yourcompany.BDInfo-OSX.plist
 BDInfo OSX	bdinfo	P	~/Library/Saved Application State/com.yourcompany.BDInfo-OSX.savedState
 BLEUnlock	bleunlock	P	~/Library/Application Scripts/jp.sone.BLEUnlock
@@ -1686,6 +1743,23 @@ Badlion Client	badlion-client	P	~/Library/Caches/net.badlion.client.ShipIt
 Badlion Client	badlion-client	P	~/Library/Logs/Badlion Client
 Badlion Client	badlion-client	P	~/Library/Preferences/net.badlion.client.plist
 Badlion Client	badlion-client	P	~/Library/Saved Application State/net.badlion.client.savedState
+BaiduNetdisk_mac	baidunetdisk	P	/Library/LaunchAgents/netdisk_service.plist
+BaiduNetdisk_mac	baidunetdisk	P	/Library/LaunchDaemons/netdisk_service.plist
+BaiduNetdisk_mac	baidunetdisk	P	~/Library/Application Scripts/com.baidu.BaiduNetdisk-mac.FinderSync
+BaiduNetdisk_mac	baidunetdisk	P	~/Library/Application Scripts/group.com.baidu.BaiduNetdisk-Mac
+BaiduNetdisk_mac	baidunetdisk	P	~/Library/Application Support/baidunetdisk
+BaiduNetdisk_mac	baidunetdisk	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.baidu.baidunetdisk-mac.sfl*
+BaiduNetdisk_mac	baidunetdisk	P	~/Library/Application Support/com.baidu.BaiduNetdisk-mac
+BaiduNetdisk_mac	baidunetdisk	P	~/Library/Caches/com.baidu.BaiduNetdisk-mac
+BaiduNetdisk_mac	baidunetdisk	P	~/Library/Caches/com.plausiblelabs.crashreporter.data/com.baidu.BaiduNetdisk-mac
+BaiduNetdisk_mac	baidunetdisk	P	~/Library/Containers/com.baidu.BaiduNetdisk-mac.FinderSync
+BaiduNetdisk_mac	baidunetdisk	P	~/Library/Cookies/com.baidu.BaiduNetdisk-mac.binarycookies
+BaiduNetdisk_mac	baidunetdisk	P	~/Library/Group Containers/group.com.baidu.BaiduNetdisk-Mac
+BaiduNetdisk_mac	baidunetdisk	P	~/Library/HTTPStorages/com.baidu.BaiduNetdisk-mac
+BaiduNetdisk_mac	baidunetdisk	P	~/Library/LaunchAgents/netdisk_service.plist
+BaiduNetdisk_mac	baidunetdisk	P	~/Library/Preferences/com.baidu.BaiduNetdisk-mac.plist
+BaiduNetdisk_mac	baidunetdisk	P	~/Library/Saved Application State/com.baidu.BaiduNetdisk-mac.savedState
+BaiduNetdisk_mac	baidunetdisk	P	~/Library/sapi/wappass.baidu.com
 Balance Lock	balance-lock	P	~/Library/Application Support/Balance Lock
 Balance Lock	balance-lock	P	~/Library/HTTPStorages/com.tunabelly.balancelock
 Balance Lock	balance-lock	P	~/Library/Preferences/com.tunabelly.balancelock.plist
@@ -2694,6 +2768,7 @@ CADCraft	cadcraft	P	~/Library/Application Support/CADCraft
 CADCraft	cadcraft	P	~/Library/Application Support/ai.storyteller.cadcraft
 CADCraft	cadcraft	P	~/Library/Preferences/ai.storyteller.cadcraft.plist
 CADCraft	cadcraft	P	~/Library/Saved Application State/ai.storyteller.cadcraft.savedState
+CAD快速看图	cadreader	P	~/Library/Preferences/com.glodonyuntu.cadreadermac.plist
 CC Switch	cc-switch	P	~/.cache/com.ccswitch.desktop
 CC Switch	cc-switch	P	~/.cc-switch
 CC Switch	cc-switch	P	~/.local/share/applications/cc-switch-handler.desktop
@@ -3040,6 +3115,7 @@ Cavalry	cavalry	P	~/Library/Application Support/Cavalry
 Cavalry	cavalry	P	~/Library/Caches/com.scenegroup.cavalry
 Cavalry	cavalry	P	~/Library/HTTPStorages/com.scenegroup.cavalry*
 Cavalry	cavalry	P	~/Library/Preferences/Cavalry
+Cave Story	cave-story	P	~/Library/Preferences/com.nakiwo.Doukutsu.plist
 Celestia	celestia	P	~/Library/Application Scripts/space.celestia.Celestia
 Celestia	celestia	P	~/Library/Containers/space.celestia.Celestia
 CellProfiler	cellprofiler	P	~/Library/Caches/org.cellprofiler.CellProfiler
@@ -3254,6 +3330,11 @@ Chiri	chiri	P	~/Library/Caches/garden.chiri.Chiri
 Chiri	chiri	P	~/Library/Logs/garden.chiri.Chiri
 Chiri	chiri	P	~/Library/Preferences/garden.chiri.Chiri.plist
 Chiri	chiri	P	~/Library/WebKit/garden.chiri.Chiri
+Choice金融终端	choice-financial-terminal	ID	com.eastmoney.choice
+Choice金融终端	choice-financial-terminal	P	~/Library/Application Support/Choice
+Choice金融终端	choice-financial-terminal	P	~/Library/Logs/Choice金融终端_debug.log
+Choice金融终端	choice-financial-terminal	P	~/Library/Preferences/org.cef.Choice.helper.renderer.plist
+Choice金融终端	choice-financial-terminal	P	~/Library/Saved Application State/com.eastmoney.choice.savedState
 Choragus	choragus	ID	com.choragus.app
 Choragus	choragus	P	~/Library/Application Scripts/com.choragus.app
 Choragus	choragus	P	~/Library/Containers/com.choragus.app
@@ -5030,6 +5111,22 @@ Defold	defold@beta	P	~/Library/Application Support/Defold
 Defold	defold@beta	P	~/Library/Caches/com.defold.editor
 Defold	defold@beta	P	~/Library/Preferences/com.defold.editor.plist
 Defold	defold@beta	P	~/Library/Saved Application State/com.defold.editor.savedState
+Dehelper	dehelper	ID	com.eusoft.dehelper
+Dehelper	dehelper	ID	com.eusoft.dehelper.LightPeek
+Dehelper	dehelper	P	~/Library/Application Scripts/7L3ARZ2SN3.com.eusoft.dehelper
+Dehelper	dehelper	P	~/Library/Caches/com.eusoft.dehelper
+Dehelper	dehelper	P	~/Library/Caches/com.eusoft.dehelper.LightPeek
+Dehelper	dehelper	P	~/Library/Containers/com.eusoft.dehelper.QuickLook
+Dehelper	dehelper	P	~/Library/Eudb_de
+Dehelper	dehelper	P	~/Library/Group Containers/7L3ARZ2SN3.com.eusoft.dehelper
+Dehelper	dehelper	P	~/Library/HTTPStorages/com.eusoft.dehelper
+Dehelper	dehelper	P	~/Library/HTTPStorages/com.eusoft.dehelper.LightPeek
+Dehelper	dehelper	P	~/Library/Mobile Documents/iCloud~com~eusoft~dehelper~Document
+Dehelper	dehelper	P	~/Library/Preferences/com.eusoft.dehelper.LightPeek.plist
+Dehelper	dehelper	P	~/Library/Preferences/com.eusoft.dehelper.plist
+Dehelper	dehelper	P	~/Library/Preferences/group.com.eusoft.dehelper.plist
+Dehelper	dehelper	P	~/Library/WebKit/com.eusoft.dehelper
+Dehelper	dehelper	P	~/Library/WebKit/com.eusoft.dehelper.LightPeek
 Delta	zed-delta	ID	com.zed-industries.delta
 Delta	zed-delta	P	~/.cache/delta-ipc
 Delta	zed-delta	P	~/.config/delta
@@ -5229,6 +5326,21 @@ Dimble	dimble	P	~/Library/Preferences/app.fif7y.Pelmet.items.alwaysHidden.plist
 Dimble	dimble	P	~/Library/Preferences/app.fif7y.Pelmet.items.hidden.plist
 Dimble	dimble	P	~/Library/Preferences/app.fif7y.Pelmet.plist
 Dimble	dimble	P	~/Library/WebKit/app.fif7y.Pelmet
+DingTalk	dingtalk	ID	com.alibaba.DingTalkMac
+DingTalk	dingtalk	P	~/Library/Application Scripts/com.alibaba.DingTalkMac.DTFinderSyncExt
+DingTalk	dingtalk	P	~/Library/Application Scripts/com.alibaba.DingTalkMac.DTShareExtension
+DingTalk	dingtalk	P	~/Library/Application Support/DingTalkMac
+DingTalk	dingtalk	P	~/Library/Caches/DingTalk
+DingTalk	dingtalk	P	~/Library/Caches/com.alibaba.DingTalkInstaller
+DingTalk	dingtalk	P	~/Library/Caches/com.alibaba.DingTalkMac
+DingTalk	dingtalk	P	~/Library/Containers/com.alibaba.DingTalkMac.DTFinderSyncExt
+DingTalk	dingtalk	P	~/Library/Containers/com.alibaba.DingTalkMac.DTShareExtension
+DingTalk	dingtalk	P	~/Library/Preferences/com.alibaba.DingTalk-Helper.plist
+DingTalk	dingtalk	P	~/Library/Preferences/com.alibaba.DingTalkInstaller.plist
+DingTalk	dingtalk	P	~/Library/Preferences/com.alibaba.DingTalkMac.plist
+DingTalk	dingtalk	P	~/Library/Preferences/com.dingtalk.mac.plist
+DingTalk	dingtalk	P	~/Library/Saved Application State/com.alibaba.DingTalkMac.savedState
+DingTalk	dingtalk	P	~/Library/WebKit/com.alibaba.DingTalkMac
 Dintch	dintch	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/co.eclecticlight.dintch.sfl*
 Dintch	dintch	P	~/Library/Caches/co.eclecticlight.Dintch
 Dintch	dintch	P	~/Library/HTTPStorages/co.eclecticlight.Dintch
@@ -6322,6 +6434,24 @@ EtreCheckPro	etrecheckpro	P	~/Library/Containers/com.etresoft.EtreCheck*
 EtreCheckPro	etrecheckpro	P	~/Library/HTTPStorages/com.etresoft.EtreCheck*
 EtreCheckPro	etrecheckpro	P	~/Library/Preferences/com.etresoft.EtreCheck*.plist
 EtreCheckPro	etrecheckpro	P	~/Library/WebKit/com.etresoft.EtreCheck*
+Eudic	eudic	ID	com.eusoft.eudic
+Eudic	eudic	ID	com.eusoft.eudic.LightPeek
+Eudic	eudic	P	~/Library/Application Scripts/com.eusoft.eudic.QuickLook
+Eudic	eudic	P	~/Library/Application Scripts/group.com.eusoft.eudic
+Eudic	eudic	P	~/Library/Application Support/com.eusoft.eudic
+Eudic	eudic	P	~/Library/Caches/com.eusoft.eudic
+Eudic	eudic	P	~/Library/Caches/com.eusoft.eudic.LightPeek
+Eudic	eudic	P	~/Library/Containers/com.eusoft.eudic.QuickLook
+Eudic	eudic	P	~/Library/Eudb_en
+Eudic	eudic	P	~/Library/Group Containers/group.com.eusoft.eudic
+Eudic	eudic	P	~/Library/HTTPStorages/com.eusoft.eudic
+Eudic	eudic	P	~/Library/HTTPStorages/com.eusoft.eudic.LightPeek
+Eudic	eudic	P	~/Library/HTTPStorages/com.eusoft.eudic.binarycookies
+Eudic	eudic	P	~/Library/Preferences/com.eusoft.eudic.LightPeek.plist
+Eudic	eudic	P	~/Library/Preferences/com.eusoft.eudic.plist
+Eudic	eudic	P	~/Library/Preferences/group.com.eusoft.eudic.plist
+Eudic	eudic	P	~/Library/WebKit/com.eusoft.eudic
+Eudic	eudic	P	~/Library/WebKit/com.eusoft.eudic.LightPeek
 Evernote	evernote	ID	com.evernote.Evernote
 Evernote	evernote	ID	com.evernote.EvernoteHelper
 Evernote	evernote	P	~/Library/Application Support/Caches/evernote-client-updater
@@ -6710,6 +6840,10 @@ Filo	filo	P	~/Library/Logs/Filo
 Filo	filo	P	~/Library/Preferences/com.filo.client.plist
 Filo	filo	P	~/Library/Saved Application State/com.filo.client.savedState
 Filo	filo	P	~/Library/WebKit/com.filo.client
+FinalShell	finalshell	ID	finalshellinstall.all
+FinalShell	finalshell	P	~/Library/FinalShell
+FinalShell	finalshell	P	~/Library/Saved Application State/myssh.savedState
+FinalShell	finalshell	P	~/fsdownload
 Finbar	finbar	ID	com.roeybiran.Finbar
 Finbar	finbar	P	~/Library/Application Support/com.roeybiran.Finbar
 Finbar	finbar	P	~/Library/Caches/com.roeybiran.Finbar
@@ -7375,6 +7509,17 @@ Fresh	general-software-fresh	P	~/Library/Caches/com.generalsoftwarecorp.freshmac
 Fresh	general-software-fresh	P	~/Library/HTTPStorages/com.generalsoftwarecorp.freshmac
 Fresh	general-software-fresh	P	~/Library/Preferences/com.generalsoftwarecorp.freshmac.plist
 Fresh	general-software-fresh	P	~/Library/WebKit/com.generalsoftwarecorp.freshmac
+Frhelper	frhelper	ID	com.eusoft.frhelper
+Frhelper	frhelper	ID	com.eusoft.frhelper.LightPeek
+Frhelper	frhelper	ID	com.eusoft.frhelper.QuickLook
+Frhelper	frhelper	P	~/Library/Application Support/com.eusoft.frhelper
+Frhelper	frhelper	P	~/Library/Caches/com.eusoft.frhelper
+Frhelper	frhelper	P	~/Library/Caches/com.eusoft.frhelper.LightPeek
+Frhelper	frhelper	P	~/Library/Containers/com.eusoft.frhelper.QuickLook
+Frhelper	frhelper	P	~/Library/Eudb_fr
+Frhelper	frhelper	P	~/Library/Preferences/com.eusoft.frhelper.LightPeek.plist
+Frhelper	frhelper	P	~/Library/Preferences/com.eusoft.frhelper.plist
+Frhelper	frhelper	P	~/Library/Preferences/group.com.eusoft.frhelper.plist
 Front	front	P	~/Library/Application Scripts/com.frontapp.Front.ShareExtension
 Front	front	P	~/Library/Application Support/Front
 Front	front	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.frontapp.front.sfl*
@@ -7390,6 +7535,14 @@ Ftop	ftop	P	~/.config/ftop
 Ftop	ftop	P	~/Library/Preferences/dev.ftop.app.plist
 Furtherance	furtherance	P	~/Library/Application Support/io.unobserved.furtherance
 Fuse	fredm-fuse	P	~/Library/Preferences/net.sourceforge.fuse-for-macosx.Fuse.plist
+FutuNiuniu	futubull@legacy	ID	cn.futu.niuniu
+FutuNiuniu	futubull@legacy	P	~/Library/Application Scripts/cn.futu.Niuniu
+FutuNiuniu	futubull@legacy	P	~/Library/Containers/cn.futu.Niuniu
+FutuNiuniu	futubull@legacy	P	~/Library/Containers/cn.futu.niuniu.nx
+Futubull	futubull	ID	cn.futu.niuniu.nx
+Futubull	futubull	P	~/Library/Application Scripts/cn.futu.Niuniu
+Futubull	futubull	P	~/Library/Containers/cn.futu.Niuniu
+Futubull	futubull	P	~/Library/Containers/cn.futu.niuniu.nx
 FutureRestore GUI	futurerestore-gui	P	~/FutureRestoreGUI
 Fuwari	fuwari	ID	com.appknop.Fuwari
 Fuwari	fuwari	P	~/Library/Application Support/com.appknop.Fuwari
@@ -8021,6 +8174,10 @@ GoLand	goland	P	~/Library/Logs/JetBrains/GoLand*
 GoLand	goland	P	~/Library/Preferences/GoLand*
 GoLand	goland	P	~/Library/Preferences/com.jetbrains.goland.plist
 GoLand	goland	P	~/Library/Saved Application State/com.jetbrains.goland.SavedState
+GoNhanh	gonhanh	ID	org.gonhanh.GoNhanh
+GoNhanh	gonhanh	P	~/Library/Application Support/GoNhanh
+GoNhanh	gonhanh	P	~/Library/Preferences/org.gonhanh.GoNhanh.plist
+GoNhanh	gonhanh	P	~/Library/Preferences/space.khaphan.gonhanh.plist
 GoTiengViet	gotiengviet	P	~/Library/Application Scripts/com.trankynam.GoTiengViet
 GoTiengViet	gotiengviet	P	~/Library/Containers/com.trankynam.GoTiengViet
 GoToMeeting	gotomeeting	P	~/Library/Application Support/LogMeInInc/GoToMeeting
@@ -8981,6 +9138,10 @@ IINA	iina	P	~/Library/Preferences/com.colliderli.iina.plist
 IINA	iina	P	~/Library/Safari/Extensions/Open in IINA*.safariextz
 IINA	iina	P	~/Library/Saved Application State/com.colliderli.iina.savedState
 IINA	iina	P	~/Library/WebKit/com.colliderli.iina
+IINA+	iina+	P	~/Library/Application Support/com.xjbeta.iina-plus
+IINA+	iina+	P	~/Library/Caches/com.xjbeta.iina-plus
+IINA+	iina+	P	~/Library/Preferences/com.xjbeta.iina-plus.plist
+IINA+	iina+	P	~/Library/WebKit/com.xjbeta.iina-plus
 ILSpy	ilspy	P	~/Library/Preferences/ilspy.plist
 ILSpy	ilspy	P	~/Library/Saved Application State/ilspy.savedState
 INAV Configurator	inav-configurator	P	~/Library/Application Support/inav-configurator
@@ -9435,6 +9596,8 @@ JayJay	jayjay	P	~/Library/Preferences/dev.hewig.jayjay.plist
 JayJay	jayjay	P	~/Library/WebKit/dev.hewig.jayjay
 JazzUp	jazzup	P	~/Library/Caches/com.irradiatedsoftware.JazzUp
 JazzUp	jazzup	P	~/Library/Preferences/com.irradiatedsoftware.JazzUp.plist
+Jazz² Resurrection	jazz2-resurrection	ID	jazz2.resurrection
+Jazz² Resurrection	jazz2-resurrection	P	~/Library/Application Support/Jazz² Resurrection
 JellyBox	jellybox	P	~/Library/Application Support/com.prodigytech.jellybox
 JellyBox	jellybox	P	~/Library/Caches/com.prodigytech.jellybox
 JellyBox	jellybox	P	~/Library/HTTPStorages/com.prodigytech.jellybox
@@ -11498,6 +11661,16 @@ Magnitude	magnitude	P	~/Library/Preferences/dev.magnitude.desktop.plist
 Magnitude	magnitude	P	~/Library/Saved Application State/dev.magnitude.desktop.savedState
 Mail Assistant	mail-assistant	P	~/Library/Application Scripts/maccatalyst.com.agiletortoise.Mail-Assistant
 Mail Assistant	mail-assistant	P	~/Library/Containers/maccatalyst.com.agiletortoise.Mail-Assistant
+MailMaster	mailmaster	ID	com.netease.macmail
+MailMaster	mailmaster	P	~/Library/Application Scripts/com.netease.macmail
+MailMaster	mailmaster	P	~/Library/Application Scripts/com.netease.macmail-launcher
+MailMaster	mailmaster	P	~/Library/Application Scripts/group.com.netease.macmail
+MailMaster	mailmaster	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.netease.macmail-launcher.sfl*
+MailMaster	mailmaster	P	~/Library/Containers/com.netease.macmail
+MailMaster	mailmaster	P	~/Library/Containers/com.netease.macmail-launcher
+MailMaster	mailmaster	P	~/Library/Group Containers/group.com.netease.macmail
+MailMaster	mailmaster	P	~/Library/Preferences/com.netease.macmail.plist
+MailMaster	mailmaster	P	~/Library/Saved Application State/com.netease.macmail.savedState
 MailMate	mailmate	P	~/Library/Application Scripts/com.freron.MailMate.MailMateShare
 MailMate	mailmate	P	~/Library/Application Support/MailMate
 MailMate	mailmate	P	~/Library/Caches/com.apple.helpd/Generated/MailMate Help*1.13.2
@@ -11724,6 +11897,10 @@ Mattermost	mattermost	P	~/Library/Containers/Mattermost.Desktop
 Mattermost	mattermost	P	~/Library/Logs/Mattermost
 Mattermost	mattermost	P	~/Library/Preferences/Mattermost.Desktop.plist
 Mattermost	mattermost	P	~/Library/Saved Application State/Mattermost.Desktop.savedState
+Max	cycling74-max	P	/Users/Shared/Max *
+Max	cycling74-max	P	~/Documents/Max *
+Max	cycling74-max	P	~/Library/Application Support/Cycling '74
+Max	cycling74-max	P	~/Library/Saved Application State/com.cycling74.Max.savedState
 Maxon	maxon	ID	net.maxon.app-manager
 Maxon	maxon	P	/Library/Application Support/Maxon
 Maxon	maxon	P	/Library/Application Support/Red Giant
@@ -13493,6 +13670,11 @@ Mockoon	mockoon	P	~/Library/Application Support/mockoon
 Mockoon	mockoon	P	~/Library/Logs/Mockoon
 Mockoon	mockoon	P	~/Library/Preferences/com.mockoon.app.plist
 Mockoon	mockoon	P	~/Library/Saved Application State/com.mockoon.app.savedState
+Mockplus Classic	mockplus	P	~/Library/Caches/com.mockplus.desktop.chinese
+Mockplus Classic	mockplus	P	~/Library/HTTPStorages/com.mockplus.desktop.chinese
+Mockplus Classic	mockplus	P	~/Library/HTTPStorages/com.mockplus.desktop.chinese.binarycookies
+Mockplus Classic	mockplus	P	~/Library/Mockplus2
+Mockplus Classic	mockplus	P	~/Library/Saved Application State/com.mockplus.desktop.chinese.savedState
 Mockuuups Studio	mockuuups-studio	P	~/Library/Application Support/Mockuuups Studio
 Mockuuups Studio	mockuuups-studio	P	~/Library/Caches/com.mockuuups.studio-app
 Mockuuups Studio	mockuuups-studio	P	~/Library/Caches/com.mockuuups.studio-app.ShipIt
@@ -13660,6 +13842,8 @@ Monologue	monologue	P	~/Library/Caches/com.zeitalabs.jottleai
 Monologue	monologue	P	~/Library/Containers/com.zeitalabs.jottleai
 Monologue	monologue	P	~/Library/HTTPStorages/com.zeitalabs.jottleai
 Monologue	monologue	P	~/Library/Preferences/com.zeitalabs.jottleai.plist
+Moom	moom	P	~/Library/Application Support/Many Tricks
+Moom	moom	P	~/Library/Preferences/com.manytricks.Moom.plist
 Moonfin	moonfin	P	/Library/Preferences/org.moonfin.app.plist
 Moonfin	moonfin	P	~/Documents/Moonfin/DB/offline.db
 Moonfin	moonfin	P	~/Library/Application Support/org.moonfin.app
@@ -13731,6 +13915,12 @@ Mouseless	mouseless	P	~/Library/Containers/net.sonuscape.mouseless
 Mouseless	mouseless@preview	P	~/Library/Application Scripts/net.sonuscape.mouseless
 Mouseless	mouseless@preview	P	~/Library/Application Support/Mouseless
 Mouseless	mouseless@preview	P	~/Library/Containers/net.sonuscape.mouseless
+Mousepose\314\201	mousepose	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.boinx.mousepose.sfl*
+Mousepose\314\201	mousepose	P	~/Library/Application Support/com.boinx.Mousepose
+Mousepose\314\201	mousepose	P	~/Library/Caches/com.boinx.Mousepose
+Mousepose\314\201	mousepose	P	~/Library/Cookies/com.boinx.Mousepose.binarycookies
+Mousepose\314\201	mousepose	P	~/Library/Preferences/com.boinx.Mousepose.plist
+Mousepose\314\201	mousepose	P	~/Library/Preferences/com.boinx.Mousepose4.plist
 Moves	moves	P	~/Library/Application Support/Moves
 Movie Splitter	miln-movie-splitter	P	~/Library/Containers/eu.miln.movie-splitter
 Movist Pro	movist-pro	ID	com.movist.MovistPro
@@ -13792,6 +13982,14 @@ MuJoCoStudio	mujoco	P	~/Library/Caches/org.mujoco.mujoco
 MuJoCoStudio	mujoco	P	~/Library/Logs/DiagnosticReports/mujoco_studio-*.ips
 MuJoCoStudio	mujoco	P	~/Library/Preferences/org.mujoco.mujoco.plist
 MuJoCoStudio	mujoco	P	~/Library/Saved Application State/org.mujoco.mujoco.savedState
+MuMuPlayer	mumuplayer	P	~/Library/Application Scripts/*.group.com.netease.mumu.nemux
+MuMuPlayer	mumuplayer	P	~/Library/Application Support/com.netease.mumu.nemux
+MuMuPlayer	mumuplayer	P	~/Library/Caches/com.netease.mumu.nemux*
+MuMuPlayer	mumuplayer	P	~/Library/Group Containers/*.group.com.netease.mumu.nemux
+MuMuPlayer	mumuplayer	P	~/Library/HTTPStorages/com.netease.mumu.nemux*
+MuMuPlayer	mumuplayer	P	~/Library/Preferences/*.netease.mumu*.plist
+MuMuPlayer	mumuplayer	P	~/Library/Saved Application State/com.netease.mumu.nemux*.savedState
+MuMuPlayer	mumuplayer	P	~/Library/WebKit/com.netease.mumu.nemux*
 Muesli	muesli	P	~/.cache/muesli
 Muesli	muesli	P	~/Library/Application Support/Muesli
 Muesli	muesli	P	~/Library/Caches/com.muesli.app
@@ -14236,6 +14434,15 @@ NetViews	netviews	P	~/Library/Caches/com.bmmup.PingStalker
 NetViews	netviews	P	~/Library/HTTPStorages/com.bmmup.PingStalker
 NetViews	netviews	P	~/Library/LaunchAgents/com.bmmup.pingstalker.ChmodBPF.plist
 NetViews	netviews	P	~/Library/Preferences/com.bmmup.PingStalker.plist
+NeteaseMusic	neteasemusic	ID	com.netease.163music
+NeteaseMusic	neteasemusic	P	~/Library/Application Support/com.netease.163music
+NeteaseMusic	neteasemusic	P	~/Library/Caches/com.netease.163music
+NeteaseMusic	neteasemusic	P	~/Library/Containers/com.netease.163music
+NeteaseMusic	neteasemusic	P	~/Library/Cookies/com.netease.163music.binarycookies
+NeteaseMusic	neteasemusic	P	~/Library/HTTPStorages/com.netease.163music
+NeteaseMusic	neteasemusic	P	~/Library/Preferences/com.netease.163music*.plist
+NeteaseMusic	neteasemusic	P	~/Library/Saved Application State/com.netease.163music.savedState
+NeteaseMusic	neteasemusic	P	~/Library/WebKit/com.netease.163music
 Netflix	jellybeansoup-netflix	P	~/Library/Caches/com.jellystyle.Netflix-wrapper
 Netflix	jellybeansoup-netflix	P	~/Library/Preferences/com.jellystyle.Netflix-wrapper.plist
 Netflix	jellybeansoup-netflix	P	~/Library/Saved Application State/com.jellystyle.Netflix-wrapper.savedState
@@ -14608,6 +14815,15 @@ Numi	numi	P	~/Library/Containers/com.dmitrynikolaev.numi.NumiExtension
 Numi	numi	P	~/Library/HTTPStorages/com.dmitrynikolaev.numi*
 Numi	numi	P	~/Library/LaunchAgents/com.dmitrynikolaev.numi*helper.plist
 Numi	numi	P	~/Library/Preferences/com.dmitrynikolaev.numi.plist
+Nutstore	nutstore	ID	net.nutstore.NutstoreJavaBE
+Nutstore	nutstore	ID	net.nutstore.osxapp
+Nutstore	nutstore	ID	net.nutstore.osxapp.FinderSyncExtension
+Nutstore	nutstore	P	/Library/LaunchAgents/net.nutstore.agent.plist
+Nutstore	nutstore	P	/Library/LaunchDaemons/net.nutstore.agent.plist
+Nutstore	nutstore	P	~/Library/LaunchAgents/net.nutstore.agent.plist
+Nutstore	nutstore	P	~/Library/Preferences/net.nutstore.NutstoreJavaBE.plist
+Nutstore	nutstore	P	~/Library/Preferences/net.nutstore.osxapp.plist
+Nutstore	nutstore	P	~/Library/Saved Application State/net.nutstore.osxapp.nutstoreInstaller.savedState
 OB-Xf	ob-xf	P	~/Library/Application Support/OB-Xf.settings
 OBS	obs	ID	com.obsproject.obs-studio
 OBS	obs	P	/Library/CoreMediaIO/Plug-Ins/DAL/obs-mac-virtualcam.plugin
@@ -15870,6 +16086,11 @@ PHTV	phtv	P	~/Library/Caches/com.phamhungtien.phtv
 PHTV	phtv	P	~/Library/HTTPStorages/com.phamhungtien.phtv
 PHTV	phtv	P	~/Library/Logs/PHTV
 PHTV	phtv	P	~/Library/Preferences/com.phamhungtien.phtv.plist
+PLaMo翻訳	plamo-translate	ID	com.pfn.plamo-translation
+PLaMo翻訳	plamo-translate	P	~/Library/Application Support/PLaMo翻訳
+PLaMo翻訳	plamo-translate	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.pfn.plamo-translation.sfl*
+PLaMo翻訳	plamo-translate	P	~/Library/Logs/PLaMo翻訳
+PLaMo翻訳	plamo-translate	P	~/Library/Preferences/com.pfn.plamo-translation.plist
 PMHMac	playmemories-home	P	/Library/LaunchAgents/com.sony.SonyAutoLauncher.agent.plist
 PMHMac	playmemories-home	P	/Library/LaunchAgents/com.sony.WirelessAutoImportLauncher.agent.plist
 PMHMac	playmemories-home	P	/Library/LaunchDaemons/com.sony.SonyAutoLauncher.agent.plist
@@ -16791,6 +17012,11 @@ Poedit	poedit	P	~/Library/HTTPStorages/net.poedit.Poedit.binarycookies
 Poedit	poedit	P	~/Library/Preferences/net.poedit.Poedit.cfg
 Poedit	poedit	P	~/Library/Preferences/net.poedit.Poedit.plist
 Poedit	poedit	P	~/Library/Saved Application State/net.poedit.Poedit.savedState
+Pokemon TCG Live	pokemon-tcg-live	P	~/Library/Application Support/com.pokemon.pokemontcgl
+Pokemon TCG Live	pokemon-tcg-live	P	~/Library/Caches/com.pokemon.pokemontcgl
+Pokemon TCG Live	pokemon-tcg-live	P	~/Library/Logs/pokemon/Pokemon TCG Live
+Pokemon TCG Live	pokemon-tcg-live	P	~/Library/Preferences/com.pokemon.pokemontcgl.plist
+Pokemon TCG Live	pokemon-tcg-live	P	~/Library/Saved Application State/com.pokemon.pokemontcgl.savedState
 Poker Copilot	poker-copilot	P	~/Library/Application Support/com.barbarysoftware.pokercopilot
 Poker Copilot	poker-copilot	P	~/Library/Logs/Poker Copilot.log
 Poker Copilot	poker-copilot	P	~/Library/Preferences/com.install4j.4318-8431-7919-3424.23.plist
@@ -17293,6 +17519,9 @@ ProtonVPN	protonvpn	P	~/Library/LaunchAgents/ch.protonvpn.ProtonVPNStarter.plist
 ProtonVPN	protonvpn	P	~/Library/Logs/ProtonVPN.log
 ProtonVPN	protonvpn	P	~/Library/Preferences/ch.protonvpn.mac.plist
 ProtonVPN	protonvpn	P	~/Library/WebKit/ch.protonvpn.mac
+Protégé	protege	P	~/.Protege
+Protégé	protege	P	~/Library/Preferences/protege_preferences.*
+Protégé	protege	P	~/Library/Saved Application State/edu.stanford.protege.savedState
 ProvisionQL	provisionql	P	~/Library/Application Scripts/com.ealeksandrov.ProvisionQL
 ProvisionQL	provisionql	P	~/Library/Application Scripts/com.ealeksandrov.ProvisionQL.preview
 ProvisionQL	provisionql	P	~/Library/Application Scripts/com.ealeksandrov.ProvisionQL.thumbnail
@@ -17545,6 +17774,27 @@ QQ	qq	P	~/Library/Group Containers/FN2V63AD2J.com.tencent
 QQ	qq	P	~/Library/Preferences/com.tencent.qq.plist
 QQ	qq	P	~/Library/Saved Application State/com.tencent.qq.savedState
 QQ	qq	P	~/Library/WebKit/com.tencent.qq
+QQLive	qqlive	ID	com.tencent.tenvideo
+QQLive	qqlive	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.tencent.tenvideo.sfl*
+QQLive	qqlive	P	~/Library/Application Support/com.tencent.tenvideo
+QQLive	qqlive	P	~/Library/Caches/com.tencent.tenvideo
+QQLive	qqlive	P	~/Library/Containers/com.tencent.tenvideo
+QQLive	qqlive	P	~/Library/Cookies/com.tencent.tenvideo.binarycookies
+QQLive	qqlive	P	~/Library/HTTPStorages/com.tencent.tenvideo
+QQLive	qqlive	P	~/Library/Logs/QQLive
+QQLive	qqlive	P	~/Library/Preferences/com.tencent.tenvideo.plist
+QQLive	qqlive	P	~/Library/Saved Application State/com.tencent.tenvideo.savedState
+QQLive	qqlive	P	~/Library/WebKit/com.tencent.tenvideo
+QQLive	qqlive	P	~/Library/com.tencent.tenvideo
+QQMusic	qqmusic	ID	com.tencent.QQMusicMac
+QQMusic	qqmusic	P	~/Library/Application Support/com.tencent.QQMusicMac
+QQMusic	qqmusic	P	~/Library/Caches/com.tencent.QQMusicMac
+QQMusic	qqmusic	P	~/Library/Containers/com.tencent.QQMusicMac
+QQMusic	qqmusic	P	~/Library/HTTPStorages/com.tencent.QQMusicMac
+QQMusic	qqmusic	P	~/Library/HTTPStorages/com.tencent.QQMusicMac.binarycookies
+QQMusic	qqmusic	P	~/Library/Preferences/com.tencent.QQMusicMac.plist
+QQMusic	qqmusic	P	~/Library/Saved Application State/com.tencent.QQMusicMac.savedState
+QQMusic	qqmusic	P	~/Library/WebKit/com.tencent.QQMusicMac
 QR Journal	qr-journal	P	~/Library/Application Scripts/com.joshjacob.qrjournal
 QR Journal	qr-journal	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.joshjacob.qrjournal.sfl*
 QR Journal	qr-journal	P	~/Library/Caches/com.apple.helpd/SDMHelpData/Other/English/HelpSDMIndexFile/com.joshjacob.qrjournal.help*
@@ -17573,6 +17823,9 @@ Qbserve	qbserve	P	~/Library/Application Support/com.apple.sharedfilelist/com.app
 Qbserve	qbserve	P	~/Library/Caches/com.QotoQot.Qbserve
 Qbserve	qbserve	P	~/Library/Containers/com.QotoQot.QbserveLogin
 Qbserve	qbserve	P	~/Library/Preferences/com.qotoqot.qbserve.plist
+Qianwen	qianwen	P	~/Library/Application Support/Qianwen
+Qianwen	qianwen	P	~/Library/Logs/Qianwen
+Qianwen	qianwen	P	~/Library/Preferences/com.alibaba.tongyi.plist
 Qobuz	qobuz	ID	com.qobuz.desktop
 Qobuz	qobuz	P	~/Library/Application Support/Qobuz
 Qobuz	qobuz	P	~/Library/Application Support/QobuzDesktop
@@ -17621,6 +17874,17 @@ QuakeNotch	quakenotch	P	~/Library/Application Support/MeowingCat.QuakeNotch
 QuakeNotch	quakenotch	P	~/Library/Caches/MeowingCat.QuakeNotch
 QuakeNotch	quakenotch	P	~/Library/HTTPStorages/MeowingCat.QuakeNotch
 QuakeNotch	quakenotch	P	~/Library/Preferences/MeowingCat.QuakeNotch.plist
+QuarkCloudDrive	quarkclouddrive	ID	com.quark.clouddrive.desktop
+QuarkCloudDrive	quarkclouddrive	P	/Library/LaunchAgents/application.com.quark.clouddrive.desktop.*.plist
+QuarkCloudDrive	quarkclouddrive	P	/Library/LaunchDaemons/application.com.quark.clouddrive.desktop.*.plist
+QuarkCloudDrive	quarkclouddrive	P	~/Library/Application Support/QuarkCloudDrive
+QuarkCloudDrive	quarkclouddrive	P	~/Library/Caches/QuarkCloudDriveInstaller
+QuarkCloudDrive	quarkclouddrive	P	~/Library/Caches/com.quark.clouddrive.desktop
+QuarkCloudDrive	quarkclouddrive	P	~/Library/Caches/com.quark.clouddrive.macinstaller
+QuarkCloudDrive	quarkclouddrive	P	~/Library/LaunchAgents/application.com.quark.clouddrive.desktop.*.plist
+QuarkCloudDrive	quarkclouddrive	P	~/Library/Logs/QuarkCloudDrive
+QuarkCloudDrive	quarkclouddrive	P	~/Library/Preferences/com.quark.clouddrive.desktop.plist
+QuarkCloudDrive	quarkclouddrive	P	~/Library/Saved Application State/com.quark.clouddrive.desktop.savedState
 Quassel	quassel	P	~/Library/Application Support/Quassel
 Quassel	quassel	P	~/Library/Preferences/org.quassel-irc.quasselclient.plist
 Quassel	quassel	P	~/Library/Preferences/org.quassel-irc.quasselcore.plist
@@ -17752,6 +18016,7 @@ Radar	radar	P	~/Library/LaunchAgents/com.syncwithtech.radar.ShipIt.plist
 Radar	radar	P	~/Library/Logs/Radar
 Radar	radar	P	~/Library/Preferences/com.syncwithtech.radar.plist
 Radar	radar	P	~/Library/Saved Application State/com.syncwithtech.radar.savedState
+Radarr	radarr	P	~/.config/Radarr
 Radial	radial	P	~/Library/Application Support/Radial
 Radial	radial	P	~/Library/Caches/dk.FirstForm.Radial
 Radial	radial	P	~/Library/HTTPStorages/dk.FirstForm.Radial
@@ -17975,6 +18240,14 @@ Readest	readest	P	~/Library/Logs/com.bilingify.readest
 Readest	readest	P	~/Library/Preferences/com.bilingify.readest.plist
 Readest	readest	P	~/Library/WebKit/com.bilingify.readest
 Readest	readest	P	~/Library/WebKit/readest
+Readmoo看書	readmoreading	P	~/Library/Application Support/Readmoo看書
+Readmoo看書	readmoreading	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.electron.readmoo.sfl*
+Readmoo看書	readmoreading	P	~/Library/Caches/com.electron.readmoo
+Readmoo看書	readmoreading	P	~/Library/Caches/com.electron.readmoo.ShipIt
+Readmoo看書	readmoreading	P	~/Library/HTTPStorages/com.electron.readmoo
+Readmoo看書	readmoreading	P	~/Library/Logs/Readmoo看書
+Readmoo看書	readmoreading	P	~/Library/Preferences/com.electron.readmoo.plist
+Readmoo看書	readmoreading	P	~/Library/Saved Application State/com.electron.readmoo.savedState
 Readwise_iBooks	readwise-ibooks	ID	readwise.Readwise-iBooks
 Readwise_iBooks	readwise-ibooks	P	~/Library/Caches/readwise.Readwise-iBooks
 Readwise_iBooks	readwise-ibooks	P	~/Library/HTTPStorages/readwise.Readwise-iBooks
@@ -18827,6 +19100,16 @@ SSL Download Manager	ssl-download-manager	P	~/Library/Logs/SSL Download Manager
 SSL Download Manager	ssl-download-manager	P	~/Library/Preferences/ByHost/com.solidstatelogic.downloadmanager.ShipIt.*.plist
 SSL Download Manager	ssl-download-manager	P	~/Library/Preferences/com.solidstatelogic.downloadmanager.plist
 SSokit	ssokit	P	~/Library/Preferences/cn.rangaofei.SSokit.plist
+START	start	ID	com.tencent.start.mac.Start
+START	start	P	~/.START
+START	start	P	~/Library/Caches/com.tencent.start.mac.Start
+START	start	P	~/Library/Caches/com.tencent.start.mac.Start.STGame
+START	start	P	~/Library/Group Containers/com.tencent.start.mac
+START	start	P	~/Library/HTTPStorages/com.tencent.start.mac.Start
+START	start	P	~/Library/HTTPStorages/com.tencent.start.mac.Start.STGame
+START	start	P	~/Library/Preferences/com.tencent.start.mac.Start.STGame.plist
+START	start	P	~/Library/Preferences/com.tencent.start.mac.Start.plist
+START	start	P	~/Library/Saved Application State/com.tencent.start.mac.Start.savedState
 SUBtools	subtools	P	~/Library/Application Support/EmmGunn
 SUBtools	subtools	P	~/Library/Preferences/com.emmgunn.SUBtools.plist
 SYS-PC-Tool	sys-pc-tool	P	~/.syride
@@ -19470,6 +19753,12 @@ Shimo	shimo	P	~/Library/HTTPStorages/com.feingeist.Shimo
 Shimo	shimo	P	~/Library/HTTPStorages/com.feingeist.Shimo.binarycookies
 Shimo	shimo	P	~/Library/Logs/Shimo
 Shimo	shimo	P	~/Library/Preferences/com.feingeist.Shimo.plist
+Shiyin	shiyin	P	~/Library/Application Support/Shiyin
+Shiyin	shiyin	P	~/Library/Caches/com.weiwei.shiyin
+Shiyin	shiyin	P	~/Library/HTTPStorages/com.weiwei.shiyin
+Shiyin	shiyin	P	~/Library/HTTPStorages/com.weiwei.shiyin.binarycookies
+Shiyin	shiyin	P	~/Library/Preferences/com.weiwei.shiyin.plist
+Shiyin	shiyin	P	~/Library/Saved Application State/com.weiwei.shiyin.savedState
 Shop Different	shop-different	P	~/Library/Logs/Michael Steeber/Shop Different
 Shop Different	shop-different	P	~/Library/Preferences/com.MichaelSteeber.ShopDifferent.plist
 Shop Different	shop-different	P	~/Library/Saved Application State/com.MichaelSteeber.ShopDifferent.savedState
@@ -20347,6 +20636,11 @@ Spitfire Audio	spitfire-audio	P	/Library/Logs/Spitfire Audio
 Spitfire Audio	spitfire-audio	P	/Library/PrivilegedHelperTools/com.spitfireaudio.LibraryManagerHelper
 Spitfire Audio	spitfire-audio	P	~/Library/Caches/com.spitfireaudio.spitfireaudio
 Spitfire Audio	spitfire-audio	P	~/Library/Preferences/com.spitfireaudio.spitfireaudio.plist
+Splice	splice	ID	com.splice.Splice
+Splice	splice	P	~/Library/Application Support/*Splice*
+Splice	splice	P	~/Library/Caches/com.splice*
+Splice	splice	P	~/Library/HTTPStorages/com.splice.Splice
+Splice	splice	P	~/Library/Preferences/com.splice*
 Spline	spline	P	/Library/LaunchAgents/com.design.spline.ShipIt.plist
 Spline	spline	P	/Library/LaunchDaemons/com.design.spline.ShipIt.plist
 Spline	spline	P	~/Library/Application Support/Spline
@@ -20480,6 +20774,12 @@ Stashpad	stashpad	P	~/Library/Caches/Stashpad
 Stashpad	stashpad	P	~/Library/Logs/Stashpad
 Stashpad	stashpad	P	~/Library/Preferences/com.stashpad.app.plist
 Stashpad	stashpad	P	~/Library/Saved Application State/com.stashpad.app.savedState
+StationTV Link	stationtv-link	ID	jp.co.pixela.StationTV-Link
+StationTV Link	stationtv-link	P	~/Library/Caches/thumbnailBigCache.bin
+StationTV Link	stationtv-link	P	~/Library/Caches/thumbnailSmallCache.bin
+StationTV Link	stationtv-link	P	~/Library/Preferences/jp.co.pixela.StationTV-Link
+StationTV Link	stationtv-link	P	~/Library/Preferences/jp.co.pixela.StationTV-Link.plist
+StationTV Link	stationtv-link	P	~/Library/Saved Application State/jp.co.pixela.StationTV-Link.savedState
 Stats	stats	ID	eu.exelban.Stats
 Stats	stats	P	/Library/LaunchAgents/eu.exelban.Stats.SMC.Helper.plist
 Stats	stats	P	/Library/LaunchDaemons/eu.exelban.Stats.SMC.Helper.plist
@@ -21175,6 +21475,10 @@ TG Pro	tg-pro	P	~/Library/Caches/com.tunabellysoftware.tgpro
 TG Pro	tg-pro	P	~/Library/Cookies/com.tunabellysoftware.tgpro.binarycookies
 TG Pro	tg-pro	P	~/Library/HTTPStorages/com.tunabellysoftware.tgpro
 TG Pro	tg-pro	P	~/Library/Preferences/com.tunabellysoftware.tgpro.plist
+TI Connect CE	ti-connect-ce	ID	com.ti.et.elg.tiConnect.TIConnectApplication
+TI Connect CE	ti-connect-ce	P	~/Library/Logs/Texas Instruments/TI Connect CE
+TI Connect CE	ti-connect-ce	P	~/Library/Preferences/com.ti.et.elg.tiConnect.TIConnectApplication.plist
+TI Connect CE	ti-connect-ce	P	~/Library/Saved Application State/com.ti.et.elg.tiConnect.TIConnectApplication.savedState
 TIDAL	tidal	P	~/Library/Application Support/TIDAL
 TIDAL	tidal	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.tidal.desktop.sfl*
 TIDAL	tidal	P	~/Library/Caches/com.tidal.desktop
@@ -21526,6 +21830,24 @@ Tencent Lemon	tencent-lemon	P	~/Library/Preferences/LemonMonitor_packet.dat
 Tencent Lemon	tencent-lemon	P	~/Library/Preferences/Tencent Lemon_packet.dat
 Tencent Lemon	tencent-lemon	P	~/Library/Preferences/com.tencent.Lemon.plist
 Tencent Lemon	tencent-lemon	P	~/Library/Preferences/com.tencent.LemonUpdate.plist
+TencentDocs	tencent-docs	P	/Library/Logs/DiagnosticReports/TencentDocs_*
+TencentDocs	tencent-docs	P	~/Library/Application Support/CrashReporter/TencentDocs_*
+TencentDocs	tencent-docs	P	~/Library/Preferences/com.tencent.mac.tdappdesktop.plist
+TencentDocs	tencent-docs	P	~/Library/Saved Application State/com.tencent.mac.tdappdesktop.savedState
+TencentMeeting	tencent-meeting	ID	com.tencent.meeting
+TencentMeeting	tencent-meeting	P	~/Library/Application Scripts/FN2V63AD2J.com.tencent.meeting
+TencentMeeting	tencent-meeting	P	~/Library/Application Scripts/com.tencent.meeting
+TencentMeeting	tencent-meeting	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.tencent.meeting.services.wmexternal.sfl*
+TencentMeeting	tencent-meeting	P	~/Library/Application Support/com.tencent.meeting*
+TencentMeeting	tencent-meeting	P	~/Library/Caches/com.tencent.meeting*
+TencentMeeting	tencent-meeting	P	~/Library/Containers/com.tencent.meeting*
+TencentMeeting	tencent-meeting	P	~/Library/Containers/com.tencent.wemeet.FileDelta
+TencentMeeting	tencent-meeting	P	~/Library/Group Containers/FN2V63AD2J.com.tencent.meeting
+TencentMeeting	tencent-meeting	P	~/Library/HTTPStorages/com.tencent.meeting*
+TencentMeeting	tencent-meeting	P	~/Library/Preferences/com.tencent.meeting*.plist
+TencentMeeting	tencent-meeting	P	~/Library/Saved Application State/com.tencent.meeting.savedState
+TencentMeeting	tencent-meeting	P	~/Library/WebKit/com.tencent.meeting
+TencentMeeting	tencent-meeting	P	~/Library/com.tencent.meeting
 Tendedero	tendedero	ID	app.tendedero.Tendedero
 Tendedero	tendedero	P	~/Library/Application Support/Tendedero
 Tendedero	tendedero	P	~/Library/Preferences/app.tendedero.Tendedero.plist
@@ -21806,6 +22128,21 @@ ThumbsUp	thumbsup	P	~/Library/Caches/com.devon-technologies.ThumbsUp
 ThumbsUp	thumbsup	P	~/Library/HTTPStorages/com.devon-technologies.ThumbsUp
 ThumbsUp	thumbsup	P	~/Library/Preferences/com.devon-technologies.ThumbsUp.plist
 ThumbsUp	thumbsup	P	~/Library/Saved Application State/com.devon-technologies.ThumbsUp.savedState
+Thunder	thunder	ID	com.xunlei.Thunder
+Thunder	thunder	P	~/Library/Application Scripts/com.xunlei.Thunder.Thunder-Extension
+Thunder	thunder	P	~/Library/Application Support/Thunder
+Thunder	thunder	P	~/Library/Application Support/com.xunlei.Thunder
+Thunder	thunder	P	~/Library/Caches/com.xunlei.Thunder
+Thunder	thunder	P	~/Library/Caches/com.xunlei.XLPlayer
+Thunder	thunder	P	~/Library/Containers/com.xunlei.Thunder.Thunder-Extension
+Thunder	thunder	P	~/Library/Cookies/com.xunlei.Thunder.binarycookies
+Thunder	thunder	P	~/Library/HTTPStorages/com.xunlei.Thunder
+Thunder	thunder	P	~/Library/Preferences/com.xunlei.Thunder.loginSDK.plist
+Thunder	thunder	P	~/Library/Preferences/com.xunlei.Thunder.plist
+Thunder	thunder	P	~/Library/Preferences/com.xunlei.XLPlayer.plist
+Thunder	thunder	P	~/Library/Saved Application State/com.xunlei.Thunder.savedState
+Thunder	thunder	P	~/Library/Saved Application State/com.xunlei.XLPlayer.savedState
+Thunder	thunder	P	~/Library/WebKit/com.xunlei.Thunder
 Thunderbird	thunderbird	ID	org.mozilla.thunderbird
 Thunderbird	thunderbird	P	~/Library/Application Support/Thunderbird
 Thunderbird	thunderbird	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/org.mozilla.thunderbird*.sfl*
@@ -21868,6 +22205,9 @@ TiddlyDesktop	tiddly	P	~/Library/Application Support/TiddlyDesktop
 TiddlyDesktop	tiddly	P	~/Library/Caches/TiddlyDesktop
 TiddlyDesktop	tiddly	P	~/Library/Preferences/com.tiddlywiki.plist
 TiddlyDesktop	tiddly	P	~/Library/Saved Application State/com.tiddlywiki.savedState
+Tiger Trade	tiger-trade	P	~/Library/Application Scripts/com.itiger.TigerTrade-Mac
+Tiger Trade	tiger-trade	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.itiger.tigertrade-mac.sfl*
+Tiger Trade	tiger-trade	P	~/Library/Containers/com.itiger.TigerTrade-Mac
 TigerVNC	tigervnc	P	~/Library/Saved Application State/com.tigervnc.tigervnc.savedState
 Tight Studio	tight-studio	ID	tight.studio
 Tight Studio	tight-studio	P	~/Library/Application Support/Tight Studio
@@ -22423,6 +22763,17 @@ TuneIn	tunein	P	~/Library/Logs/TuneIn
 TuneIn	tunein	P	~/Library/Preferences/com.tunein.desktop.plist
 TuneTag	tunetag	P	~/Library/Containers/com.sweetpproductions.TuneTag
 TuneTag	tunetag	P	~/Library/Group Containers/*.com.sweetpproductions.TuneTag
+Tune•Instructor	tuneinstructor	P	~/Library/Application Scripts/*.de.tune-instructor.Tune-Instructor
+Tune•Instructor	tuneinstructor	P	~/Library/Caches/de.tune-instructor.Tune-Instructor
+Tune•Instructor	tuneinstructor	P	~/Library/Group Containers/*.de.tune-instructor.Tune-Instructor
+Tune•Instructor	tuneinstructor	P	~/Library/HTTPStorages/de.tune-instructor.Tune-Instructor
+Tune•Instructor	tuneinstructor	P	~/Library/HTTPStorages/de.tune-instructor.Tune-Instructor.binarycookies
+Tungsten Edge	tungsten-edge	P	~/Library/Application Support/com.caye.macosdockcc.v2
+Tungsten Edge	tungsten-edge	P	~/Library/Caches/com.caye.macosdockcc.v2
+Tungsten Edge	tungsten-edge	P	~/Library/HTTPStorages/com.caye.macosdockcc.v2
+Tungsten Edge	tungsten-edge	P	~/Library/Logs/com.caye.macosdockcc.v2
+Tungsten Edge	tungsten-edge	P	~/Library/Preferences/com.caye.macosdockcc.v2.plist
+Tungsten Edge	tungsten-edge	P	~/Library/WebKit/com.caye.macosdockcc.v2
 TunnelBear	tunnelbear	ID	com.tunnelbear.mac.TunnelBear
 TunnelBear	tunnelbear	P	/Library/LaunchAgents/com.tunnelbear.mac.tbeard.plist
 TunnelBear	tunnelbear	P	/Library/LaunchDaemons/com.tunnelbear.mac.tbeard.plist
@@ -22711,6 +23062,33 @@ UUBooster	uu-booster	P	~/Library/Caches/com.netease.uumac
 UUBooster	uu-booster	P	~/Library/HTTPStorages/com.netease.uumac
 UUBooster	uu-booster	P	~/Library/Logs/UUBooster
 UUBooster	uu-booster	P	~/Library/WebKit/com.netease.uumac
+UURemote	uuremote	ID	com.netease.uuremote
+UURemote	uuremote	P	/Library/Caches/UURemote
+UURemote	uuremote	P	/Library/LaunchAgents/com.netease.uuremote.agent.plist
+UURemote	uuremote	P	/Library/LaunchAgents/com.netease.uuremote.daemon.plist
+UURemote	uuremote	P	/Library/LaunchDaemons/com.netease.uuremote.agent.plist
+UURemote	uuremote	P	/Library/LaunchDaemons/com.netease.uuremote.daemon.plist
+UURemote	uuremote	P	/Users/Shared/UURemote
+UURemote	uuremote	P	/usr/local/bin/uuyc-cli
+UURemote	uuremote	P	~/Library/Application Support/CrashReporter/UURemoteServer_*.plist
+UURemote	uuremote	P	~/Library/Application Support/CrashReporter/UURemote_*.plist
+UURemote	uuremote	P	~/Library/Application Support/UURemote
+UURemote	uuremote	P	~/Library/Application Support/com.netease.uuremote
+UURemote	uuremote	P	~/Library/Application Support/com.netease.uuremote.helper
+UURemote	uuremote	P	~/Library/Application Support/com.netease.uuremote.server
+UURemote	uuremote	P	~/Library/Application Support/com.netease.uuremote.updater
+UURemote	uuremote	P	~/Library/Caches/com.netease.uuremote
+UURemote	uuremote	P	~/Library/Caches/com.netease.uuremote.server
+UURemote	uuremote	P	~/Library/HTTPStorages/com.netease.uuremote
+UURemote	uuremote	P	~/Library/HTTPStorages/com.netease.uuremote.binarycookies
+UURemote	uuremote	P	~/Library/HTTPStorages/com.netease.uuremote.server
+UURemote	uuremote	P	~/Library/LaunchAgents/com.netease.uuremote.agent.plist
+UURemote	uuremote	P	~/Library/LaunchAgents/com.netease.uuremote.daemon.plist
+UURemote	uuremote	P	~/Library/Preferences/com.netease.uuremote.plist
+UURemote	uuremote	P	~/Library/Preferences/com.netease.uuremote.server.plist
+UURemote	uuremote	P	~/Library/WebKit/com.netease.uuremote
+UURemote	uuremote	P	~/Library/sensorsanalytics-com.netease.uuremote.server-distinct_id.plist
+UURemote	uuremote	P	~/Library/sensorsanalytics-com.netease.uuremote.server-first_day.plist
 UVtools	uvtools	P	~/Library/Preferences/com.UVtools.plist
 UVtools	uvtools	P	~/Library/Saved Application State/com.UVtools.savedState
 Ukelele	ukelele	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/org.sil.ukelele.sfl*
@@ -22928,6 +23306,9 @@ VIA	via	P	~/Library/Preferences/org.via.configurator.plist
 VK Calls	vk-calls	P	~/Library/Application Support/VK Calls
 VK Calls	vk-calls	P	~/Library/Preferences/com.vk.calls.native.1.plist
 VK Calls	vk-calls	P	~/Library/Saved Application State/com.vk.calls.native.1.savedState
+VK Мессенджер	vk-messenger	P	~/Library/Preferences/com.vk.messages.helper.plist
+VK Мессенджер	vk-messenger	P	~/Library/Preferences/com.vk.messages.plist
+VK Мессенджер	vk-messenger	P	~/Library/Saved Application State/com.vk.messages.savedState
 VLC	vlc	ID	org.videolan.vlc
 VLC	vlc	P	~/Library/Application Support/VLC
 VLC	vlc	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/org.videolan.vlc.sfl*
@@ -23118,6 +23499,10 @@ Versions	versions	P	~/Library/Preferences/com.versionsapp.v*.plist
 Versions	versions	P	~/Library/WebKit/com.versionsapp.v*
 Vertcoin Core	vertcoin-core	P	~/Library/Preferences/org.vertcoin.Vertcoin-Qt.plist
 Veusz	veusz	P	~/Library/Preferences/org.veusz.veusz*.plist
+Vezér	vezer	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.lov.veze-r.sfl*
+Vezér	vezer	P	~/Library/HTTPStorages/com.lov.Veze-r
+Vezér	vezer	P	~/Library/Preferences/com.lov.Veze-r.plist
+Vezér	vezer	P	~/Library/Saved Application State/com.lov.Veze-r.savedState
 ViDL	vidl	P	~/Library/Application Support/ViDL
 ViDL	vidl	P	~/Library/Caches/com.omz-software.ViDL
 ViDL	vidl	P	~/Library/Containers/com.omz-software.ViDL.ViDL-SafariExtension
@@ -23161,6 +23546,16 @@ VibeTunnel	vibetunnel	P	~/Library/Application Support/VibeTunnel
 VibeTunnel	vibetunnel	P	~/Library/Caches/com.amantus.vibetunnel
 VibeTunnel	vibetunnel	P	~/Library/Preferences/com.amantus.vibetunnel.plist
 VibeTunnel	vibetunnel	P	~/Library/Saved Application State/com.amantus.vibetunnel.savedState
+Viber	viber	P	~/Library/Application Scripts/com.viber.osx.macvibershare
+Viber	viber	P	~/Library/Application Support/ViberPC
+Viber	viber	P	~/Library/Application Support/com.viber.osx
+Viber	viber	P	~/Library/Caches/SentryCrash/Viber
+Viber	viber	P	~/Library/Caches/Viber Media S.à r.l
+Viber	viber	P	~/Library/Caches/com.viber.osx
+Viber	viber	P	~/Library/Containers/com.viber.osx.macvibershare
+Viber	viber	P	~/Library/HTTPStorages/com.viber.osx
+Viber	viber	P	~/Library/Preferences/com.viber.*.plist
+Viber	viber	P	~/Library/Saved Application State/com.viber.osx.savedState
 Vicinae	vicinae	P	~/.cache/vicinae
 Vicinae	vicinae	P	~/.config/vicinae
 Vicinae	vicinae	P	~/.local/share/vicinae
@@ -23172,6 +23567,12 @@ VideoDuke	videoduke	P	~/Library/Caches/com.eltima.VideoDuke
 VideoDuke	videoduke	P	~/Library/Logs/VideoDuke.log
 VideoDuke	videoduke	P	~/Library/Preferences/com.eltima.VideoDuke.plist
 VideoDuke	videoduke	P	~/Library/Saved Application State/com.eltima.VideoDuke.savedState
+VideoFusion-macOS	videofusion	P	~/Library/Application Scripts/com.lemon.lvpro
+VideoFusion-macOS	videofusion	P	~/Library/Caches/com.lemon.lvpro
+VideoFusion-macOS	videofusion	P	~/Library/Containers/com.lemon.lvpro
+VideoFusion-macOS	videofusion	P	~/Library/HTTPStorages/com.lemon.lvpro
+VideoFusion-macOS	videofusion	P	~/Library/Preferences/com.lemon.lvpro.helper.renderer.plist
+VideoFusion-macOS	videofusion	P	~/Library/Preferences/com.lemon.lvpro.plist
 Vieb	vieb	P	~/Library/Application Support/Vieb
 Vieb	vieb	P	~/Library/Caches/Vieb
 Vienna	vienna	P	~/Library/Application Scripts/uk.co.opencommunity.vienna2
@@ -23672,6 +24073,23 @@ Waves Central	waves-central	P	~/Library/Application Support/Waves Central
 Waves Central	waves-central	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.wavesaudio.central.sfl*
 Waves Central	waves-central	P	~/Library/Preferences/com.WavesAudio.central.plist
 Waves Central	waves-central	P	~/Library/Saved Application State/com.WavesAudio.central.savedState
+WeChat	wechat	ID	com.tencent.xinWeChat
+WeChat	wechat	P	~/Library/Application Scripts/$(TeamIdentifierPrefix)com.tencent.xinWeChat
+WeChat	wechat	P	~/Library/Application Scripts/$(TeamIdentifierPrefix)com.tencent.xinWeChat.IPCHelper
+WeChat	wechat	P	~/Library/Application Scripts/5A4RE8SF68.com.tencent.xinWeChat
+WeChat	wechat	P	~/Library/Application Scripts/com.tencent.xinWeChat
+WeChat	wechat	P	~/Library/Application Scripts/com.tencent.xinWeChat.MiniProgram
+WeChat	wechat	P	~/Library/Application Scripts/com.tencent.xinWeChat.WeChatMacShare
+WeChat	wechat	P	~/Library/Caches/com.tencent.xinWeChat
+WeChat	wechat	P	~/Library/Containers/$(TeamIdentifierPrefix)com.tencent.xinWeChat.IPCHelper
+WeChat	wechat	P	~/Library/Containers/com.tencent.xinWeChat
+WeChat	wechat	P	~/Library/Containers/com.tencent.xinWeChat.MiniProgram
+WeChat	wechat	P	~/Library/Containers/com.tencent.xinWeChat.WeChatMacShare
+WeChat	wechat	P	~/Library/Cookies/com.tencent.xinWeChat.binarycookies
+WeChat	wechat	P	~/Library/Group Containers/$(TeamIdentifierPrefix)com.tencent.xinWeChat
+WeChat	wechat	P	~/Library/Group Containers/5A4RE8SF68.com.tencent.xinWeChat
+WeChat	wechat	P	~/Library/Preferences/com.tencent.xinWeChat.plist
+WeChat	wechat	P	~/Library/Saved Application State/com.tencent.xinWeChat.savedState
 WeakAuras Companion	weakauras-companion	P	~/Library/Application Support/weakauras-companion
 WeakAuras Companion	weakauras-companion	P	~/Library/Logs/weakauras-companion
 WeakAuras Companion	weakauras-companion	P	~/Library/Preferences/wtf.weakauras.companion.plist
@@ -24075,6 +24493,9 @@ Wolfram Engine	wolfram-engine	P	~/Library/Logs/DiagnosticReports/WolframKernel*
 Wolfram Engine	wolfram-engine	P	~/Library/Logs/Wolfram
 Wolfram Engine	wolfram-engine	P	~/Library/WolframEngine
 Wombat	wombat	P	~/Library/Application Support/Wombat
+Wondershare EdrawMax	wondershare-edrawmax	P	~/Library/Edraw
+Wondershare EdrawMax	wondershare-edrawmax	P	~/Library/Preferences/com.edrawsoft.edrawmax.plist
+Wondershare EdrawMax	wondershare-edrawmax	P	~/Library/Saved Application State/com.edrawsoft.edrawmax.savedState
 Wondershare Filmora Mac	wondershare-filmora	P	/Users/Shared/wondershare.plist
 Wondershare Filmora Mac	wondershare-filmora	P	~/Library/Application Support/Wondershare Filmora 10
 Wondershare Filmora Mac	wondershare-filmora	P	~/Library/Application Support/com.wondershare.Installer
@@ -24142,6 +24563,7 @@ WorkFlowy	workflowy	P	~/Library/Application Support/com.apple.sharedfilelist/com
 WorkFlowy	workflowy	P	~/Library/Logs/WorkFlowy
 WorkFlowy	workflowy	P	~/Library/Preferences/com.workflowy.desktop.plist
 WorkFlowy	workflowy	P	~/Library/Saved Application State/com.workflowy.desktop.savedState
+Workbench	workbench	P	~/Library/Preferences/com.codebasesaga.macOS.Workbench.plist
 Workspace ONE Intelligent Hub	workspace-one-intelligent-hub	P	/Library/Application Support/AirWatch
 Workspace ONE Intelligent Hub	workspace-one-intelligent-hub	P	/Library/LaunchAgents/com.airwatch.airwatchd.plist
 Workspace ONE Intelligent Hub	workspace-one-intelligent-hub	P	/Library/LaunchAgents/com.airwatch.awcmd.plist
@@ -24286,6 +24708,11 @@ XLD	xld	P	~/Library/Caches/jp.tmkk.XLD
 XLD	xld	P	~/Library/HTTPStorages/jp.tmkk.XLD
 XLD	xld	P	~/Library/Preferences/jp.tmkk.XLD.plist
 XLD	xld	P	~/Library/Saved Application State/jp.tmkk.XLD.savedState
+XLPlayer	xlplayer	P	~/Library/Application Support/XLPlayer
+XLPlayer	xlplayer	P	~/Library/Caches/com.xunlei.XLPlayer
+XLPlayer	xlplayer	P	~/Library/HTTPStorages/com.xunlei.XLPlayer
+XLPlayer	xlplayer	P	~/Library/Preferences/com.xunlei.XLPlayer.plist
+XLPlayer	xlplayer	P	~/Library/WebKit/com.xunlei.XLPlayer
 XMLmind	xmlmind-editor	P	~/Library/Application Support/XMLmind
 XMLmind	xmlmind-editor	P	~/Library/Application Support/XMLmind/XMLEditor11
 XMenu	xmenu	P	~/Library/Application Support/XMenu
@@ -24321,6 +24748,10 @@ Xcodes	xcodes-app	P	~/Library/Application Support/com.robotsandpencils.XcodesApp
 Xcodes	xcodes-app	P	~/Library/Caches/com.xcodesorg.xcodesapp
 Xcodes	xcodes-app	P	~/Library/HTTPStorages/com.xcodesorg.xcodesapp
 Xcodes	xcodes-app	P	~/Library/Preferences/com.xcodesorg.xcodesapp.plist
+Xee³	xee	P	~/Library/Application Support/Xee³
+Xee³	xee	P	~/Library/Caches/cx.c3.Xee3
+Xee³	xee	P	~/Library/Cookies/cx.c3.Xee3.binarycookies
+Xee³	xee	P	~/Library/Preferences/cx.c3.Xee3.plist
 Xit	xit	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.uncommonplace.xit.sfl*
 Xit	xit	P	~/Library/Caches/com.uncommonplace.Xit
 Xit	xit	P	~/Library/Preferences/com.uncommonplace.Xit.plist
@@ -24382,6 +24813,23 @@ YT Music	yt-music	P	~/Library/HTTPStorages/uk.co.wearecocoon.YT-Music.binarycook
 YT Music	yt-music	P	~/Library/Preferences/uk.co.wearecocoon.YT-Music.plist
 YT Music	yt-music	P	~/Library/Saved Application State/uk.co.wearecocoon.YT-Music.savedState
 YT Music	yt-music	P	~/Library/WebKit/uk.co.wearecocoon.YT-Music
+YYBMacApp	tencent-yingyongbao	ID	com.tencent.yybmac.healthagent
+YYBMacApp	tencent-yingyongbao	P	/Library/LaunchAgents/com.tencent.yybmac.yybService.plist
+YYBMacApp	tencent-yingyongbao	P	/Library/LaunchDaemons/com.tencent.yybmac.yybService.plist
+YYBMacApp	tencent-yingyongbao	P	~/Library/Application Scripts/com.tencent.yybmac.contextmenu.finder
+YYBMacApp	tencent-yingyongbao	P	~/Library/Application Support/com.tencent.yybmac
+YYBMacApp	tencent-yingyongbao	P	~/Library/Application Support/com.tencent.yybmac.engine
+YYBMacApp	tencent-yingyongbao	P	~/Library/Application Support/com.tencent.yybmac.wine.engine
+YYBMacApp	tencent-yingyongbao	P	~/Library/Caches/com.tencent.yybmac
+YYBMacApp	tencent-yingyongbao	P	~/Library/Containers/com.tencent.yybmac
+YYBMacApp	tencent-yingyongbao	P	~/Library/HTTPStorages/com.tencent.yybmac*
+YYBMacApp	tencent-yingyongbao	P	~/Library/LaunchAgents/com.tencent.yybmac.yybService.plist
+YYBMacApp	tencent-yingyongbao	P	~/Library/Logs/com.tencent.yybmac
+YYBMacApp	tencent-yingyongbao	P	~/Library/Preferences/com.tencent.yybmac.healthagent.plist
+YYBMacApp	tencent-yingyongbao	P	~/Library/Preferences/com.tencent.yybmac.plist
+YYBMacApp	tencent-yingyongbao	P	~/Library/Preferences/com.tencent.yybmac.screenshot.plist
+YYBMacApp	tencent-yingyongbao	P	~/Library/WebKit/com.tencent.yybmac
+YYBMacApp	tencent-yingyongbao	P	~/Library/com.tencent.yybmac
 Yaak	yaak	P	~/.config/app.yaak.desktop
 Yaak	yaak	P	~/.local/share/app.yaak.desktop
 Yaak	yaak	P	~/Library/Application Support/app.yaak.desktop
@@ -24410,6 +24858,11 @@ Yandex	yandex	P	~/Library/Application Support/Yandex
 Yandex	yandex	P	~/Library/Caches/Yandex
 Yandex	yandex	P	~/Library/Preferences/ru.yandex.desktop.yandex-browser.plist
 Yandex	yandex	P	~/Library/Saved Application State/ru.yandex.desktop.yandex-browser.savedState
+Yandex Music	yandex-music	P	~/Library/Application Support/YandexMusic
+Yandex Music	yandex-music	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/ru.yandex.desktop.music.sfl*
+Yandex Music	yandex-music	P	~/Library/Logs/YandexMusic
+Yandex Music	yandex-music	P	~/Library/Preferences/ru.yandex.desktop.music.plist
+Yandex Music	yandex-music	P	~/Library/Saved Application State/ru.yandex.desktop.music.savedState
 Yandex Music Unofficial	yandex-music-unofficial	P	~/Library/Application Support/yandex-music-app
 Yandex Telemost	yandextelemost	ID	ru.yandex.desktop.telemost
 Yandex Telemost	yandextelemost	P	~/Library/Application Support/Yandex.Telemost
@@ -24723,6 +25176,9 @@ Zush	zush	P	~/Library/Preferences/ByHost/com.lirik.Zush.*.plist
 Zush	zush	P	~/Library/Preferences/com.lirik.Zush.plist
 Zush	zush	P	~/Library/Saved Application State/com.lirik.Zush.savedState
 Zush	zush	P	~/Library/WebKit/com.lirik.Zush
+aDrive	adrive	P	~/Library/Application Support/aDrive
+aDrive	adrive	P	~/Library/Preferences/com.alicloud.smartdrive.plist
+aDrive	adrive	P	~/Library/Saved Application State/com.alicloud.smartdrive.savedState
 aText	atext	P	~/Library/Application Scripts/com.trankynam.aText
 aText	atext	P	~/Library/Application Support/com.trankynam.aText
 aText	atext	P	~/Library/Caches/com.trankynam.aText
@@ -24882,6 +25338,7 @@ cardPresso	cardpresso	P	~/Documents/cardPresso
 cardPresso	cardpresso	P	~/Library/Application Support/cardpresso
 cardPresso	cardpresso	P	~/Library/Preferences/com.cardpresso.cardPresso.plist
 cardPresso	cardpresso	P	~/Library/Saved Application State/com.cardpresso.cardPresso.savedState
+cd to	cd-to	ID	name.tuley.jay.cd-to
 chaiNNer	chainner	P	~/Library/Application Support/chaiNNer
 chaiNNer	chainner	P	~/Library/Caches/chainner_pip
 chaiNNer	chainner	P	~/Library/Logs/chaiNNer
@@ -25176,6 +25633,12 @@ fedistar	fedistar	P	~/Library/Application Scripts/*.net.fedistar
 fedistar	fedistar	P	~/Library/Application Scripts/net.fedistar
 fedistar	fedistar	P	~/Library/Containers/net.fedistar
 fedistar	fedistar	P	~/Library/Group Containers/*.net.fedistar
+ff·Works	ff-works	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.osbytes.ffworks*.sfl*
+ff·Works	ff-works	P	~/Library/Application Support/ffWorks
+ff·Works	ff-works	P	~/Library/Caches/com.osbytes.ffworks*
+ff·Works	ff-works	P	~/Library/HTTPStorages/com.osbytes.ffworks*
+ff·Works	ff-works	P	~/Library/Preferences/com.osbytes.ffworks*.plist
+ff·Works	ff-works	P	~/Library/WebKit/com.osbytes.ffworks*
 fido2-manage	fido2-manage	P	/usr/local/bin/fido2-manage
 fido2-manage	fido2-manage	P	~/Library/Preferences/com.token2.fido2-manage.plist
 firebase-admin	firebase-admin	P	~/Library/Application Support/firebase-admin
@@ -25243,6 +25706,8 @@ guijs	guijs	P	~/Library/WebKit/guijs
 happymac	happymac	P	~/HappyMacApp
 heimdall-frontend	heimdall-suite	P	~/Library/Preferences/com.yourcompany.heimdall-frontend.plist
 heimdall-frontend	heimdall-suite	P	~/Library/Saved Application State/com.yourcompany.heimdall-frontend.savedState
+honto	honto	P	~/Library/Application Scripts/jp.co.dnp.hontoformac
+honto	honto	P	~/Library/Containers/jp.co.dnp.hontoformac
 hora Calendar	hora-calendar	P	~/Library/Application Scripts/CKWYP7CT7C.szamowski.Hora-direct
 hora Calendar	hora-calendar	P	~/Library/Application Scripts/szamowski.Hora-direct
 hora Calendar	hora-calendar	P	~/Library/Application Scripts/szamowski.Hora-direct.HoraWidgets
@@ -25463,6 +25928,11 @@ iStat Menus	istat-menus@6	P	~/Library/Logs/iStat Menus
 iStat Menus	istat-menus@6	P	~/Library/Preferences/com.bjango.istatmenus*.extras.plist
 iStat Menus	istat-menus@6	P	~/Library/Preferences/com.bjango.istatmenus.plist
 iStat Menus	istat-menus@6	P	~/Library/Preferences/com.bjango.istatmenus.status.plist
+iStat Server	istat-server	P	~/Library/Caches/com.bjango.iStatServer
+iStat Server	istat-server	P	~/Library/HTTPStorages/com.bjango.iStatServer
+iStat Server	istat-server	P	~/Library/Logs/iStat Server
+iStat Server	istat-server	P	~/Library/Preferences/com.bjango.iStatServer.plist
+iStat Server	istat-server	P	~/Library/Saved Application State/com.bjango.iStatServer.savedState
 iStatistica Core	istatistica-core	ID	com.imagetasks.iStatistica-Core-Helper
 iStatistica Core	istatistica-core	P	/Library/LaunchAgents/com.imagetasks.iStatistica-Core-Helper.plist
 iStatistica Core	istatistica-core	P	/Library/LaunchDaemons/com.imagetasks.iStatistica-Core-Helper.plist
@@ -25809,8 +26279,11 @@ logioptionsplus	logi-options+	P	~/Library/Preferences/com.logi.optionsplus.drive
 logioptionsplus	logi-options+	P	~/Library/Preferences/com.logi.optionsplus.plist
 logioptionsplus	logi-options+	P	~/Library/Preferences/com.logi.pluginservice.plist
 logioptionsplus	logi-options+	P	~/Library/Saved Application State/com.logi.optionsplus.savedState
+love	love	P	~/Library/Saved Application State/org.love2d.love.savedState
 luanti	luanti	P	~/Library/Application Support/minetest
 luanti	luanti	P	~/Library/Saved Application State/org.luanti.luanti.savedState
+lx-music-desktop	lx-music	P	~/Library/Application Support/lx-music-desktop
+lx-music-desktop	lx-music	P	~/Library/Logs/lx-music-desktop
 mGBA	mgba-app	P	~/Library/Preferences/com.endrift.mgba-qt.plist
 mGBA	mgba-app	P	~/Library/Saved Application State/com.endrift.mgba-qt.savedState
 mInstaller	minstaller	P	~/Library/Application Support/mInstaller
@@ -26112,6 +26585,14 @@ pia	pia	P	~/Library/Application Support/pia
 pia	pia	P	~/Library/Logs/pia
 pia	pia	P	~/Library/Preferences/com.atnos.pia.plist
 pia	pia	P	~/Library/Saved Application State/com.atnos.pia.savedState
+pixcake	pixcake	ID	com.xiangtian.pixcakepc
+pixcake	pixcake	P	~/Library/Application Support/PixCake-qt_pro
+pixcake	pixcake	P	~/Library/Application Support/com.xiangtian.pixcakepc
+pixcake	pixcake	P	~/Library/Caches/com.xiangtian.pixcakepc
+pixcake	pixcake	P	~/Library/HTTPStorages/com.xiangtian.pixcakepc
+pixcake	pixcake	P	~/Library/Logs/DiagnosticReports/pixcake
+pixcake	pixcake	P	~/Library/Preferences/com.xiangtian.pixcakepc.plist
+pixcake	pixcake	P	~/Library/Saved Application State/com.xiangtian.pixcakepc.savedState
 plugdata	plugdata	P	~/Library/Application Support/PlugData.settings
 plugdata	plugdata	P	~/Library/Caches/PlugData
 plugdata	plugdata	P	~/Library/Caches/com.PlugData.PlugDataStandalone
@@ -26402,6 +26883,11 @@ tic80	tic80	P	~/Library/Saved Application State/com.nesbox.tic.savedState
 tinyMediaManager	tinymediamanager	ID	org.tinyMediaManager.tinymediamanager
 tinyMediaManager	tinymediamanager	P	~/Library/Application Support/tinyMediaManager
 tinyMediaManager	tinymediamanager	P	~/Library/Preferences/org.tinyMediaManager.tinymediamanager.plist
+tiptoi® Manager	tiptoi-manager	ID	com.ravensburger.tiptoimanager
+tiptoi® Manager	tiptoi-manager	P	~/Library/Application Support/com.ravensburger.tiptoimanager
+tiptoi® Manager	tiptoi-manager	P	~/Library/Caches/com.plausiblelabs.crashreporter.data/com.ravensburger.tiptoimanager
+tiptoi® Manager	tiptoi-manager	P	~/Library/Preferences/com.ravensburger.tiptoimanager.plist
+tiptoi® Manager	tiptoi-manager	P	~/Library/Saved Application State/com.ravensburger.tiptoimanager.savedState
 tldraw office	tldraw	P	~/.cache/@tldesktop-updater
 tldraw office	tldraw	P	~/.cache/@tloffline-updater
 tldraw office	tldraw	P	~/.config/tldraw
@@ -26493,6 +26979,12 @@ wBlock	wblock	P	~/Library/Saved Application State/skula.wBlock.savedState
 website-audit	website-audit	P	~/Library/Application Support/website-audit
 website-audit	website-audit	P	~/Library/Preferences/com.edpb.wat-.plist
 website-audit	website-audit	P	~/Library/Saved Application State/com.edpb.wat-.savedState
+wechatwebdevtools	wechatwebdevtools	P	~/Library/Application Support/微信开发者工具
+wechatwebdevtools	wechatwebdevtools	P	~/Library/Caches/微信开发者工具
+wechatwebdevtools	wechatwebdevtools	P	~/Library/Preferences/com.github.Electron.plist
+wechatwebdevtools	wechatwebdevtools	P	~/Library/Preferences/com.tencent.webplusdevtools.plist
+wechatwebdevtools	wechatwebdevtools	P	~/Library/Preferences/com.tencent.wechat.devtools.plist
+wechatwebdevtools	wechatwebdevtools	P	~/Library/Saved Application State/com.tencent.wechat.devtools.savedState
 winc	winc	ID	com.deeix.winc
 winc	winc	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.deeix.winc.sfl*
 winc	winc	P	~/Library/Application Support/winc
@@ -26658,3 +27150,224 @@ zoom.us	zoom-for-it-admins	P	~/Library/Safari/PerSiteZoomPreferences.plist
 zoom.us	zoom-for-it-admins	P	~/Library/SafariTechnologyPreview/PerSiteZoomPreferences.plist
 zoom.us	zoom-for-it-admins	P	~/Library/Saved Application State/us.zoom.xos.savedState
 zoom.us	zoom-for-it-admins	P	~/Library/WebKit/us.zoom.xos
+Übersicht	ubersicht	ID	tracesOf.Uebersicht
+Übersicht	ubersicht	P	~/Library/Application Support/tracesOf.Uebersicht
+Übersicht	ubersicht	P	~/Library/Application Support/Übersicht
+Übersicht	ubersicht	P	~/Library/Caches/tracesOf.Uebersicht
+Übersicht	ubersicht	P	~/Library/Preferences/tracesOf.Uebersicht.plist
+Übersicht	ubersicht	P	~/Library/WebKit/tracesOf.Uebersicht
+Толк	kontur-talk	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/kontur.talk.sfl*
+Толк	kontur-talk	P	~/Library/Application Support/ktalk
+Толк	kontur-talk	P	~/Library/Logs/ktalk
+Толк	kontur-talk	P	~/Library/Preferences/kontur.talk.plist
+밀리의서재	millie	P	~/Library/Application Support/kr.co.millie.MillieShelf
+밀리의서재	millie	P	~/Library/Caches/kr.co.millie.MillieShelf
+밀리의서재	millie	P	~/Library/HTTPStorages/kr.co.millie.MillieShelf.binarycookies
+밀리의서재	millie	P	~/Library/Preferences/kr.co.millie.MillieShelf.plist
+밀리의서재	millie	P	~/Library/Saved Application State/kr.co.millie.MillieShelf.savedState
+밀리의서재	millie	P	~/Library/WebKit/kr.co.millie.MillieShelf
+⌘英かな	cmd-eikana	P	~/Library/Preferences/io.github.imasanari.cmd-eikana.plist
+中国移动云盘	mcloud	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.cmic.mcloudformacosv2.sfl*
+中国移动云盘	mcloud	P	~/Library/Application Support/mCloud
+中国移动云盘	mcloud	P	~/Library/Preferences/com.cmic.mcloudForMacOSV2.plist
+亿图图示	wondershare-edrawmax	P	~/Library/Edraw
+亿图图示	wondershare-edrawmax	P	~/Library/Preferences/com.edrawsoft.edrawmax.plist
+亿图图示	wondershare-edrawmax	P	~/Library/Saved Application State/com.edrawsoft.edrawmax.savedState
+企业微信	wechatwork	ID	com.tencent.WeWorkMac
+企业微信	wechatwork	P	~/Library/Application Scripts/88L2Q4487U.com.tencent.WeWorkMac
+企业微信	wechatwork	P	~/Library/Application Scripts/88L2Q4487U.com.tencent.WeWorkMac.IPCHelper
+企业微信	wechatwork	P	~/Library/Application Scripts/88L2Q4487U.com.tencent.WeWorkMac.dev
+企业微信	wechatwork	P	~/Library/Application Scripts/88L2Q4487U.com.tencent.WeWorkMacDebug
+企业微信	wechatwork	P	~/Library/Application Scripts/88L2Q4487U.com.tencent.WeWorkMacUIDev
+企业微信	wechatwork	P	~/Library/Application Scripts/com.tencent.WeWorkMac
+企业微信	wechatwork	P	~/Library/Containers/88L2Q4487U.com.tencent.WeWorkMac
+企业微信	wechatwork	P	~/Library/Containers/88L2Q4487U.com.tencent.WeWorkMac.IPCHelper
+企业微信	wechatwork	P	~/Library/Containers/88L2Q4487U.com.tencent.WeWorkMac.dev
+企业微信	wechatwork	P	~/Library/Containers/88L2Q4487U.com.tencent.WeWorkMacDebug
+企业微信	wechatwork	P	~/Library/Containers/88L2Q4487U.com.tencent.WeWorkMacUIDev
+企业微信	wechatwork	P	~/Library/Containers/com.tencent.WeWorkMac
+企业微信	wechatwork	P	~/Library/Group Containers/88L2Q4487U.com.tencent.WeWorkMac*
+优酷	youku	P	~/Library/Application Scripts/com.youku.mac
+优酷	youku	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.youku.mac.sfl*
+优酷	youku	P	~/Library/Application Support/youku-app
+优酷	youku	P	~/Library/Caches/com.youku.mac
+优酷	youku	P	~/Library/Containers/com.youku.mac
+优酷	youku	P	~/Library/Containers/优酷
+优酷	youku	P	~/Library/HTTPStorages/com.youku.mac
+优酷	youku	P	~/Library/Logs/优酷
+优酷	youku	P	~/Library/Preferences/com.youku.mac.plist
+优酷	youku	P	~/Library/Saved Application State/com.youku.mac.savedState
+元宝	yuanbao	ID	com.tencent.yuanbao
+元宝	yuanbao	P	~/Library/Application Scripts/com.tencent.yuanbao.shareextension
+元宝	yuanbao	P	~/Library/Application Support/com.tencent.yuanbao
+元宝	yuanbao	P	~/Library/Caches/com.tencent.yuanbao
+元宝	yuanbao	P	~/Library/Containers/com.tencent.yuanbao
+元宝	yuanbao	P	~/Library/HTTPStorages/com.tencent.yuanbao
+元宝	yuanbao	P	~/Library/HTTPStorages/com.tencent.yuanbao.binarycookies
+元宝	yuanbao	P	~/Library/Preferences/com.tencent.yuanbao.plist
+元宝	yuanbao	P	~/Library/WebKit/com.tencent.yuanbao
+印象笔记	yinxiangbiji	ID	com.yinxiang.Mac
+印象笔记	yinxiangbiji	ID	com.yinxiang.MacHelper
+印象笔记	yinxiangbiji	P	/Library/LaunchAgents/com.yinxiang.Mac.XPCService.plist
+印象笔记	yinxiangbiji	P	/Library/LaunchAgents/com.yinxiang.MacHelper.plist
+印象笔记	yinxiangbiji	P	/Library/LaunchDaemons/com.yinxiang.Mac.XPCService.plist
+印象笔记	yinxiangbiji	P	/Library/LaunchDaemons/com.yinxiang.MacHelper.plist
+印象笔记	yinxiangbiji	P	~/Library/Application Scripts/com.yinxiang.Mac.SharingExtension
+印象笔记	yinxiangbiji	P	~/Library/Application Support/com.yinxiang.Mac
+印象笔记	yinxiangbiji	P	~/Library/Application Support/com.yinxiang.MacHelper
+印象笔记	yinxiangbiji	P	~/Library/Caches/com.evernote.edam.usage
+印象笔记	yinxiangbiji	P	~/Library/Caches/com.yinxiang.Mac
+印象笔记	yinxiangbiji	P	~/Library/Containers/com.yinxiang.Mac.SharingExtension
+印象笔记	yinxiangbiji	P	~/Library/HTTPStorages/com.yinxiang.Mac*
+印象笔记	yinxiangbiji	P	~/Library/LaunchAgents/com.yinxiang.Mac.XPCService.plist
+印象笔记	yinxiangbiji	P	~/Library/LaunchAgents/com.yinxiang.MacHelper.plist
+印象笔记	yinxiangbiji	P	~/Library/Preferences/com.yinxiang.Mac.plist
+印象笔记	yinxiangbiji	P	~/Library/Preferences/com.yinxiang.MacHelper.plist
+同花顺	ths	P	~/Library/Application Scripts/cn.com.10jqka.macstock
+同花顺	ths	P	~/Library/Application Scripts/cn.com.10jqka.macstock.widget
+同花顺	ths	P	~/Library/Containers/cn.com.10jqka.macstock
+同花顺	ths	P	~/Library/Containers/cn.com.10jqka.macstock.widget
+哔哩哔哩	bilibili	P	~/Library/Application Support/bilibili
+哔哩哔哩	bilibili	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.bilibili.bilibilipc.sfl*
+哔哩哔哩	bilibili	P	~/Library/Logs/bilibili
+哔哩哔哩	bilibili	P	~/Library/Preferences/com.bilibili.bilibiliPC.plist
+哔哩哔哩	bilibili	P	~/Library/Saved Application State/com.bilibili.bilibiliPC.savedState
+喜马拉雅	ximalaya	P	~/Library/Application Support/Ximalaya SetUp
+喜马拉雅	ximalaya	P	~/Library/Application Support/喜马拉雅
+喜马拉雅	ximalaya	P	~/Library/Logs/喜马拉雅
+喜马拉雅	ximalaya	P	~/Library/Preferences/com.gemd.iting.plist
+喜马拉雅	ximalaya	P	~/Library/Saved Application State/com.gemd.iting.savedState
+天翼云盘	cloud189	ID	21cn.cloud.dist
+天翼云盘	cloud189	P	~/Library/Application Support/com.21cn.cloud-dist
+天翼云盘	cloud189	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/21cn.cloud.dist.sfl*
+天翼云盘	cloud189	P	~/Library/Logs/天翼云盘
+天翼云盘	cloud189	P	~/Library/Preferences/21cn.cloud.dist.plist
+小程序开发者工具	mini-program-studio	P	~/Library/Application Support/小程序开发者工具
+小程序开发者工具	mini-program-studio	P	~/Library/Preferences/com.ant.miniprogram.plist
+小程序开发者工具	mini-program-studio	P	~/Library/Saved Application State/com.ant.miniprogram.savedState
+小米云服务	xiaomi-cloud	P	~/Library/Application Support/MiCloud
+小米云服务	xiaomi-cloud	P	~/Library/Preferences/micloud.pc.xiaomi.helper.plist
+小米云服务	xiaomi-cloud	P	~/Library/Preferences/micloud.pc.xiaomi.plist
+小米互联服务	hyperconnect	ID	com.xiaomi.hyperConnect
+小米互联服务	hyperconnect	P	~/Documents/XiaoMiDevicePropertyCache
+小米互联服务	hyperconnect	P	~/Library/Caches/com.xiaomi.hyperConnect
+小米互联服务	hyperconnect	P	~/Library/HTTPStorages/com.xiaomi.hyperConnect
+小米互联服务	hyperconnect	P	~/Library/OneTrack/com.xiaomi.hyperConnect.data
+小米互联服务	hyperconnect	P	~/Library/Preferences/com.xiaomi.hyperConnect.plist
+小米互联服务	hyperconnect	P	~/Library/Saved Application State/com.xiaomi.hyperConnect.savedState
+小米互联服务	hyperconnect	P	~/Library/com.xiaomi.hyperConnect
+幕布	mubu	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.mubu.desktop.sfl*
+幕布	mubu	P	~/Library/Application Support/幕布
+幕布	mubu	P	~/Library/Preferences/com.mubu.desktop.plist
+幕布	mubu	P	~/Library/Saved Application State/com.mubu.desktop.savedState
+懒猫微服	lazycat	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/cloud.lazycat.client.sfl*
+懒猫微服	lazycat	P	~/Library/Preferences/cloud.lazycat.client.plist
+懒猫微服	lazycat	P	~/Library/Saved Application State/cloud.lazycat.client.savedState
+懒猫微服	lazycat	P	~/lazycat
+抖音	douyin	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.bytedance.douyin.desktop.*
+抖音	douyin	P	~/Library/Caches/com.bytedance.douyin.desktop
+抖音	douyin	P	~/Library/HTTPStorages/com.bytedance.douyin.desktop
+抖音	douyin	P	~/Library/Logs/douyin
+抖音	douyin	P	~/Library/Preferences/com.bytedance.douyin.desktop.plist
+抖音	douyin	P	~/Library/Saved Application State/com.bytedance.douyin.desktop.savedState
+抖音聊天	douyin-chat	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.bytedance.awemeim.desktop.sfl*
+抖音聊天	douyin-chat	P	~/Library/Caches/com.bytedance.awemeim.desktop
+抖音聊天	douyin-chat	P	~/Library/HTTPStorages/com.bytedance.awemeim.desktop
+抖音聊天	douyin-chat	P	~/Library/Preferences/com.bytedance.awemeim.desktop.plist
+抖音聊天	douyin-chat	P	~/Library/Saved Application State/com.bytedance.awemeim.desktop.savedState
+支付宝开放平台密钥工具	alipay-key-tool	P	~/Library/Application Support/alipaykeytool
+支付宝开放平台密钥工具	alipay-key-tool	P	~/Library/Preferences/com.alipay.alipayleytool.plist
+支付宝开放平台密钥工具	alipay-key-tool	P	~/Library/Saved Application State/com.alipay.alipayleytool.savedState
+新浪财经APP	sina-finance	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.sina.stock.desktop.sfl*
+新浪财经APP	sina-finance	P	~/Library/Preferences/com.sina.stock.desktop.plist
+新浪财经APP	sina-finance	P	~/Library/Saved Application State/com.sina.stock.desktop.savedState
+智谱清言	chatglm	P	~/Library/Application Support/chatglm
+智谱清言	chatglm	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.zhipu.chatglm.sfl*
+智谱清言	chatglm	P	~/Library/Logs/chatglm
+智谱清言	chatglm	P	~/Library/Preferences/com.zhipu.chatglm.plist
+有道云笔记	youdaonote	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/ynote-desktop.sfl*
+有道云笔记	youdaonote	P	~/Library/Application Support/ynote-desktop
+有道云笔记	youdaonote	P	~/Library/Containers/com.youdao.note.YoudaoNoteMac
+有道云笔记	youdaonote	P	~/Library/Logs/ynote-desktop
+有道云笔记	youdaonote	P	~/Library/Preferences/ynote-desktop.plist
+有道云笔记	youdaonote	P	~/Library/Saved Application State/com.youdao.YoudaoDict.savedState
+极空间	zspace	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.zentraedi.zspacemacapp.sfl*
+极空间	zspace	P	~/Library/Application Support/zspace
+极空间	zspace	P	~/Library/Logs/zspace
+极空间	zspace	P	~/Library/Preferences/com.zentraedi.zspaceMacApp.plist
+汽水音乐	sodamusic	P	~/Library/Application Support/SodaMusic
+汽水音乐	sodamusic	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.soda.music.sfl*
+汽水音乐	sodamusic	P	~/Library/Caches/com.soda.music
+汽水音乐	sodamusic	P	~/Library/HTTPStorages/com.soda.music
+汽水音乐	sodamusic	P	~/Library/Preferences/com.soda.music.plist
+洞窟物語	cave-story	P	~/Library/Preferences/com.nakiwo.Doukutsu.plist
+淘宝桌面版	taobao	P	~/Library/Application Support/taobao
+淘宝桌面版	taobao	P	~/Library/Caches/com.taobao.desktop
+淘宝桌面版	taobao	P	~/Library/HTTPStorages/com.taobao.desktop
+淘宝桌面版	taobao	P	~/Library/Logs/taobao
+淘宝桌面版	taobao	P	~/Library/Preferences/com.taobao.desktop.plist
+爱传送	mfiles	ID	com.windtune.itransfer
+爱传送	mfiles	P	~/Library/Preferences/com.windtune.itransfer.plist
+石墨文档	shimonote	P	~/Library/Application Support/com.shimo.desktop.main
+石墨文档	shimonote	P	~/Library/Preferences/com.shimo.desktop.main.plist
+石墨文档	shimonote	P	~/Library/Saved Application State/com.shimo.desktop.main.savedState
+穿梭Transocks	transocks	P	/Library/LaunchDaemons/com.transocks.mac.daemon.plist
+穿梭Transocks	transocks	P	/Library/PrivilegedHelperTools/com.transocks.mac.daemon
+穿梭Transocks	transocks	P	~/Library/Application Support/CrashReporter/穿梭Transocks*
+穿梭Transocks	transocks	P	~/Library/Caches/com.transocks.mac.signed
+穿梭Transocks	transocks	P	~/Library/Logs/DiagnosticReports/穿梭Transocks*
+穿梭Transocks	transocks	P	~/Library/Preferences/com.transocks.mac.signed.plist
+穿梭Transocks	transocks	P	~/Library/Preferences/group.com.transocks.mac.plist
+穿梭Transocks	transocks	P	~/Library/Saved Application State/com.transocks.mac.signed.savedState
+网易有道翻译	youdaodict	ID	com.youdao.YoudaoDict
+网易有道翻译	youdaodict	P	~/Library/Application Scripts/com.youdao.YoudaoDict
+网易有道翻译	youdaodict	P	~/Library/Application Scripts/com.youdao.YoudaoDict.YoudaoFileExtension
+网易有道翻译	youdaodict	P	~/Library/Application Support/com.youdao.YoudaoDict
+网易有道翻译	youdaodict	P	~/Library/Caches/com.youdao.YoudaoDict
+网易有道翻译	youdaodict	P	~/Library/Containers/com.youdao.YoudaoDict*
+网易有道翻译	youdaodict	P	~/Library/Cookies/com.youdao.YoudaoDict.binarycookies
+网易有道翻译	youdaodict	P	~/Library/Group Containers/group.com.youdao.YoudaoDict
+网易有道翻译	youdaodict	P	~/Library/HTTPStorages/com.youdao.YoudaoDict*
+网易有道翻译	youdaodict	P	~/Library/Preferences/com.youdao.YoudaoDict.plist
+网易有道翻译	youdaodict	P	~/Library/Saved Application State/com.youdao.YoudaoDict.savedState
+网易有道翻译	youdaodict	P	~/Library/WebKit/com.youdao.YoudaoDict
+网易有道翻译	youdaodict	P	~/Library/com.youdao.YoudaoDict
+美图秀秀	meituxiuxiu	ID	com.meitu.mtxxpro
+美图秀秀	meituxiuxiu	P	~/Library/Application Scripts/com.meitu.mtxxpro.FinderAgent
+美图秀秀	meituxiuxiu	P	~/Library/Application Support/Meitu
+美图秀秀	meituxiuxiu	P	~/Library/Caches/Meitu
+美图秀秀	meituxiuxiu	P	~/Library/Caches/com.meitu.mtxxpro
+美图秀秀	meituxiuxiu	P	~/Library/Containers/com.meitu.mtxxpro.FinderAgent
+美图秀秀	meituxiuxiu	P	~/Library/HTTPStorages/com.meitu.mtxxpro
+美图秀秀	meituxiuxiu	P	~/Library/Preferences/com.meitu.mtxxpro.plist
+腾讯新闻	qqnews	ID	com.tencent.macNet
+腾讯新闻	qqnews	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.tencent.macnet.sfl*
+腾讯新闻	qqnews	P	~/Library/Application Support/com.tencent.macNet
+腾讯新闻	qqnews	P	~/Library/Caches/com.tencent.macNet
+腾讯新闻	qqnews	P	~/Library/HTTPStorages/com.tencent.macNet
+腾讯新闻	qqnews	P	~/Library/Preferences/com.tencent.macNet.plist
+芒果TV	imgotv	P	~/Library/Caches/com.mgtv.pcclientx
+芒果TV	imgotv	P	~/Library/Containers/com.mgtv.MGTV-macOS
+芒果TV	imgotv	P	~/Library/Preferences/com.mgtv.pcclientx.plist
+芒果TV	imgotv	P	~/Library/Saved Application State/com.mgtv.pcclientx.savedState
+英孚乐学	yingfu-online	P	~/Library/Application Support/YingfuOnlineDesktop
+英孚乐学	yingfu-online	P	~/Library/Caches/cn.com.yingfu.online
+英孚乐学	yingfu-online	P	~/Library/Caches/cn.com.yingfu.online.ShipIt
+英孚乐学	yingfu-online	P	~/Library/HTTPStorages/cn.com.yingfu.online
+英孚乐学	yingfu-online	P	~/Library/Preferences/ByHost/cn.com.yingfu.online.ShipIt*
+英孚乐学	yingfu-online	P	~/Library/Preferences/cn.com.yingfu.online.plist
+语雀	yuque	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.yuque.app.sfl*
+语雀	yuque	P	~/Library/Application Support/yuque-desktop
+语雀	yuque	P	~/Library/Preferences/com.yuque.app.plist
+语雀	yuque	P	~/Library/Saved Application State/com.yuque.app.savedState
+金山文档	kdocs	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.kingsoft.kdocs.mac.sfl*
+金山文档	kdocs	P	~/Library/Preferences/com.kingsoft.kdocs.mac.plist
+金山文档	kdocs	P	~/Library/Saved Application State/com.kingsoft.kdocs.mac.savedState
+雷神加速器	leigod	ID	com.leigod.macacc
+雷神加速器	leigod	P	/Library/LaunchAgents/com.leigod.helper.plist
+雷神加速器	leigod	P	/Library/LaunchDaemons/com.leigod.helper.plist
+雷神加速器	leigod	P	/Library/PrivilegedHelperTools/leigod
+雷神加速器	leigod	P	~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.leigod.macacc.sfl*
+雷神加速器	leigod	P	~/Library/Application Support/leigod
+雷神加速器	leigod	P	~/Library/LaunchAgents/com.leigod.helper.plist
+雷神加速器	leigod	P	~/Library/Preferences/com.leigod.macacc.plist

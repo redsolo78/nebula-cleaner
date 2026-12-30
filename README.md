@@ -118,7 +118,9 @@ Saved Application State, Application Scripts, Logs, WebKit, Cookies, LaunchAgent
 I file che potrebbero servire ad altre app dello stesso produttore sono segnati *da controllare* e non vengono preselezionati.
 Non cerca nel Portachiavi, in iCloud Drive e nei tuoi documenti.
 
-Per aggiornare l'archivio: `ruby strumenti/estrai-residui.rb CARTELLA_HOMEBREW_CASK > residui.tsv`.
+L'archivio si aggiorna da solo: ogni settimana GitHub lo rigenera nel ramo `archivio` ed Estirpa, all'avvio, scarica quello nuovo
+(al massimo una volta al giorno). Se qualcosa non torna tiene quello che ha. Scarica soltanto: non invia dati sulle tue app.
+A mano: `sh strumenti/genera-archivio.sh CARTELLA_HOMEBREW_CASK residui.tsv nuovo.tsv`.
 
 ## Resti orfani
 
@@ -134,6 +136,10 @@ Ogni eliminazione resta annotata in `~/Library/Application Support/Estirpa/stori
 Non sovrascrive mai un file che esiste già. Cache, log, permessi di privacy e ricevute di installazione non tornano.
 
 ## Changelog
+
+### v2.8
+- L'archivio dei residui si aggiorna da solo.
+- Chiudendo Estirpa si fermano subito anche i calcoli in corso.
 
 ### v2.7.1
 - Percentuale durante la ricerca, che ora è più veloce e si può interrompere.

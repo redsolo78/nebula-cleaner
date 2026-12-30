@@ -22,7 +22,8 @@ button{border:0;background:none;cursor:pointer}
 /* Scelta dell'app */
 #home{transition:opacity .35s}
 [data-view=scan] #home{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
-#home header{position:fixed;z-index:3;top:38px;left:26px;right:26px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+#home header{position:fixed;z-index:3;top:38px;left:26px;right:26px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+#archive{position:absolute;margin:6px 0 0;font-size:12.5px;color:var(--mute);white-space:nowrap}
 #orphans{box-shadow:inset 0 0 0 1px var(--scan);color:var(--scan)}
 #orphans:hover{background:#19305f}
 .tools{display:flex;gap:10px}

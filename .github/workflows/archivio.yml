@@ -1,0 +1,46 @@
+# Rigenera residui.tsv dalle ricette di Homebrew e lo pubblica nel ramo "archivio",
+# da dove Estirpa lo scarica. Il ramo main non viene toccato.
+name: Archivio dei residui
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"   # ogni lunedì
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - strumenti/estrai-residui.rb
+      - .github/workflows/archivio.yml
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Scarica il codice e le ricette
+        run: |
+          git clone --quiet --depth 1 --branch main "https://github.com/$REPO.git" codice
+          git clone --quiet --depth 1 https://github.com/Homebrew/homebrew-cask.git ricette
+      - name: Genera e controlla
+        run: sh codice/strumenti/genera-archivio.sh ricette codice/residui.tsv nuovo/residui.tsv
+      - name: Pubblica nel ramo archivio
+        run: |
+          cp codice/LICENSE-homebrew-cask.txt nuovo/
+          cd nuovo
+          git init --quiet --initial-branch archivio
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add residui.tsv LICENSE-homebrew-cask.txt
+          git commit --quiet -m "Archivio del $(date -u +%Y-%m-%d)"
+          git push --quiet --force "https://x-access-token:$GH_TOKEN@github.com/$REPO.git" archivio
+      - name: Resta attivo
+        # GitHub spegne i lavori programmati dopo 60 giorni senza attività nel repository
+        if: always()
+        run: gh api --silent -X PUT "repos/$REPO/actions/workflows/archivio.yml/enable"

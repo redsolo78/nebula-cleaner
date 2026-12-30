@@ -1,5 +1,5 @@
 #!/bin/sh
-# macOS App Uninstaller - POSIX /bin/sh  (v2.7.1)
+# macOS App Uninstaller - POSIX /bin/sh  (v2.8)
 #
 # Accesso completo al disco (FDA):
 #   con --delete lo script richiede che il terminale abbia l'Accesso completo al disco;
@@ -535,6 +535,13 @@ std_library(){
 }
 add_path(){ { [ -e "$2" ] || [ -L "$2" ]; } || return 0; printf '%s\t%s\n' "$1" "$2" >> "$CAND"; }
 DB="$(dirname "$0")/residui.tsv"
+# Estirpa può averne scaricato uno più recente: vale quello con la data maggiore
+db_date(){ /usr/bin/head -n 3 "$1" 2>/dev/null | /usr/bin/sed -n 's/^# Aggiornato: \([0-9][0-9-]*\)$/\1/p'; }
+DB_NEW="$HOME/Library/Application Support/Estirpa/residui.tsv"
+if [ -f "$DB_NEW" ]; then
+  D1="$(db_date "$DB")"; D2="$(db_date "$DB_NEW")"
+  if [ -n "$D2" ] && [ "$D1" != "$D2" ] && [ "$(printf '%s\n%s\n' "$D1" "$D2" | /usr/bin/sort | /usr/bin/tail -n 1)" = "$D2" ]; then DB="$DB_NEW"; fi
+fi
 PROC=""; PKG_OWN=""; NAME_LEN=${#APP_NAME}
 
 # --- Resti orfani: dati di app che non ci sono più ---

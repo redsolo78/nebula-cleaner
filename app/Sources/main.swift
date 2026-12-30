@@ -77,7 +77,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         // Mai chiudersi a metà di una cancellazione.
         if busy { return .terminateCancel }
-        stopScan()
+        Engine.stopAll()
         return .terminateNow
     }
 
@@ -141,6 +141,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         case "ready":
             pageReady = true
             listApps()
+            updateArchive()
             let saved = UserDefaults.standard.string(forKey: pendingKey)
             UserDefaults.standard.removeObject(forKey: pendingKey)
             if saved == "storico:" { send(["type": "showHistory"]) }
@@ -251,6 +252,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         }
     }
 
+    private func updateArchive() {
+        send(["type": "archive", "state": "checking", "date": Archive.currentDate()])
+        Archive.update { state in
+            let date = Archive.currentDate()
+            DispatchQueue.main.async { self.send(["type": "archive", "state": state, "date": date]) }
+        }
+    }
+
     private func pickApp() {
         let panel = NSOpenPanel()
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
@@ -267,7 +276,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     /// Ferma la ricerca in corso, se c'è. Legge soltanto, quindi si può interrompere in ogni momento.
     private func stopScan() {
         scanCount += 1
-        if let process = scanning, process.isRunning { process.terminate() }
+        if let process = scanning { Engine.stop(process) }
         scanning = nil
     }
 
@@ -281,7 +290,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             let result = Engine.run("/bin/sh", [Engine.resource("uninstall.sh")] + Engine.target(path) + ["--porcelain"], onStart: { process in
                 DispatchQueue.main.async {
                     // Nel frattempo la ricerca può essere stata annullata
-                    if ticket == self.scanCount { self.scanning = process } else if process.isRunning { process.terminate() }
+                    if ticket == self.scanCount { self.scanning = process } else { Engine.stop(process) }
                 }
             }) { line in
                 let row = line.components(separatedBy: "\t")

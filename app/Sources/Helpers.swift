@@ -29,6 +29,29 @@ enum Engine {
         return (try? FileManager.default.contentsOfDirectory(atPath: library + "/Safari")) != nil
     }
 
+    // Processi in corso, per fermarli tutti quando l'app si chiude.
+    private static let lock = NSLock()
+    private static var running: [Process] = []
+    private static var quitting = false
+
+    /// Ferma un processo e tutto quello che ha lanciato.
+    static func stop(_ process: Process) {
+        guard process.isRunning else { return }
+        let killer = Process()
+        killer.executableURL = URL(fileURLWithPath: "/bin/sh")
+        killer.arguments = ["-c", "k(){ for c in $(/usr/bin/pgrep -P \"$1\"); do (k \"$c\"); kill \"$c\" 2>/dev/null; done; }; k \"$1\"; kill \"$1\" 2>/dev/null",
+                            "estirpa", String(process.processIdentifier)]
+        if (try? killer.run()) != nil { killer.waitUntilExit() } else { process.terminate() }
+    }
+
+    static func stopAll() {
+        lock.lock()
+        quitting = true
+        let list = running
+        lock.unlock()
+        for process in list { stop(process) }
+    }
+
     /// Lancia un comando e consegna ogni riga di stdout. Blocca: va chiamata fuori dal main thread.
     static func run(_ launchPath: String, _ args: [String], onStart: (Process) -> Void = { _ in }, onLine: (String) -> Void) -> (code: Int32, errors: String) {
         let errURL = FileManager.default.temporaryDirectory
@@ -48,11 +71,19 @@ enum Engine {
         } else {
             process.standardError = FileHandle.nullDevice
         }
+        lock.lock()
+        if quitting {
+            lock.unlock()
+            return (143, "")
+        }
         do {
             try process.run()
         } catch {
+            lock.unlock()
             return (127, error.localizedDescription)
         }
+        running.append(process)
+        lock.unlock()
         onStart(process)
 
         var buffer = Data()
@@ -68,6 +99,9 @@ enum Engine {
         }
         if !buffer.isEmpty { onLine(String(decoding: buffer, as: UTF8.self)) }
         process.waitUntilExit()
+        lock.lock()
+        running.removeAll { $0 === process }
+        lock.unlock()
         let errors = (try? String(contentsOf: errURL, encoding: .utf8)) ?? ""
         return (process.terminationStatus, errors)
     }

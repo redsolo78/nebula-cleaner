@@ -768,6 +768,12 @@ window.estirpa = {
       case 'restoreProgress': if (m.row[0] in (H.got || {})) H.got[m.row[0]]++; break;
       case 'restoreDone': restoreDone(m); break;
       case 'restoreAccess': H.id = null; H.wait = m.id; S.access = false; drawHistory(); openAccess(); break;
+      case 'archive': {
+        const day = m.date ? new Date(m.date + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+        $('#archive').textContent = m.state === 'checking' ? 'Controllo l\'archivio' : day ? `Archivio del ${day}` : '';
+        $('#archive').title = m.state === 'failed' ? 'Non sono riuscito a cercare un archivio più recente. Uso quello che ho e riprovo al prossimo avvio.' : 'L\'elenco dei file lasciati dalle app, si aggiorna da solo.';
+        break;
+      }
       case 'access': accessState(m); break;
       case 'accessReset':
         $('#access-state').textContent = m.ok ? 'Permesso azzerato. Ora apri le Impostazioni e aggiungi Estirpa con +.' : 'Non riesco ad azzerarlo. In Impostazioni togli Estirpa con − e aggiungila di nuovo con +.';

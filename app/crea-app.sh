@@ -29,7 +29,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
 echo "Compilo..."
 /usr/bin/xcrun swiftc -O -swift-version 5 -framework Cocoa -framework WebKit \
-  Sources/Helpers.swift Sources/main.swift -o "$APP/Contents/MacOS/Estirpa"
+  Sources/Helpers.swift Sources/Archive.swift Sources/main.swift -o "$APP/Contents/MacOS/Estirpa"
 
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp -R Resources/ui "$APP/Contents/Resources/ui"

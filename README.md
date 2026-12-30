@@ -188,3 +188,7 @@ Non sovrascrive mai un file che esiste già. Cache, log, permessi di privacy e r
 
 - `residui.tsv`: ricavato da [Homebrew Cask](https://github.com/Homebrew/homebrew-cask), licenza BSD 2-Clause (`LICENSE-homebrew-cask.txt`).
 - Carattere [Saira](https://github.com/Omnibus-Type/Saira), incluso in `app/Resources/ui/fonts.css`, licenza SIL Open Font License 1.1 (`LICENSE-Saira.txt`).
+
+## Licenza
+
+MIT, vedi `LICENSE`. I componenti di altri elencati sopra mantengono la loro licenza.

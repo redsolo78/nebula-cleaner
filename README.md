@@ -1,4 +1,4 @@
-# macOS App Uninstaller
+# Nebula Cleaner
 
 Script POSIX `/bin/sh` che rimuove un'app macOS e i suoi residui (preferenze, cache, container, LaunchAgent/Daemon, helper…).
 Di default è in **dry-run**: mostra cosa cancellerebbe senza toccare nulla.

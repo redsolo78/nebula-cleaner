@@ -3,7 +3,7 @@ import Foundation
 /// L'archivio dei residui: quello dentro l'app, o uno più recente scaricato da GitHub.
 /// Scarica soltanto: non manda niente sulle app di questo Mac.
 enum Archive {
-    static let address = "https://raw.githubusercontent.com/redsolo78/Mac-delete_app/archivio/residui.tsv"
+    static let address = "https://raw.githubusercontent.com/redsolo78/nebula-cleaner/archivio/residui.tsv"
     static let host = "raw.githubusercontent.com"
     static let maxBytes = 20_000_000
 

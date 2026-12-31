@@ -1,5 +1,5 @@
 # Rigenera residui.tsv dalle ricette di Homebrew e lo pubblica nel ramo "archivio",
-# da dove Estirpa lo scarica. Il ramo main non viene toccato.
+# da dove Nebula Cleaner lo scarica. Il ramo main non viene toccato.
 name: Archivio dei residui
 
 on:

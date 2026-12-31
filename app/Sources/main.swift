@@ -32,6 +32,17 @@ final class DropWebView: WKWebView {
     override func concludeDragOperation(_ sender: NSDraggingInfo?) {}
 }
 
+/// Fascia trasparente in alto: trascinandola si sposta la finestra, con il doppio clic si ingrandisce.
+final class DragStrip: NSView {
+    static let height: CGFloat = 36     // i pulsanti della pagina cominciano a 38
+
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { return true }
+
+    override func mouseDown(with event: NSEvent) {
+        if event.clickCount == 2 { window?.performZoom(nil) } else { window?.performDrag(with: event) }
+    }
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNavigationDelegate {
     private var window: NSWindow!
     private var web: DropWebView!
@@ -41,6 +52,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     private var scanning: Process?
     private var scanCount = 0
     private let pendingKey = "pendingPath"
+    private let ignoreQueue = DispatchQueue(label: "nebula.ignore", qos: .userInitiated)
 
     // MARK: Avvio
 
@@ -58,12 +70,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         window = NSWindow(contentRect: web.frame,
                           styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                           backing: .buffered, defer: false)
-        window.title = "Estirpa"
+        window.title = "Nebula"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.minSize = NSSize(width: 760, height: 520)
         window.isReleasedWhenClosed = false
-        window.contentView = web
+        // La pagina occupa tutta la finestra, barra del titolo compresa: sopra ci va la fascia per spostarla.
+        let content = NSView(frame: web.frame)
+        web.autoresizingMask = [.width, .height]
+        content.addSubview(web)
+        let strip = DragStrip(frame: NSRect(x: 0, y: web.frame.height - DragStrip.height, width: web.frame.width, height: DragStrip.height))
+        strip.autoresizingMask = [.width, .minYMargin]
+        content.addSubview(strip, positioned: .above, relativeTo: web)
+        window.contentView = content
+        window.makeFirstResponder(web)
         window.center()
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -95,9 +115,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
 
         let appItem = NSMenuItem()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "Nascondi Estirpa", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        appMenu.addItem(withTitle: "Nascondi Nebula", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         appMenu.addItem(NSMenuItem.separator())
-        appMenu.addItem(withTitle: "Esci da Estirpa", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Esci da Nebula", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
         main.addItem(appItem)
 
@@ -125,7 +145,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     private func send(_ message: [String: Any]) {
         guard let data = try? JSONSerialization.data(withJSONObject: message),
               let json = String(data: data, encoding: .utf8) else { return }
-        web.evaluateJavaScript("window.estirpa.receive(" + json + ")", completionHandler: nil)
+        web.evaluateJavaScript("window.nebula.receive(" + json + ")", completionHandler: nil)
     }
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
@@ -178,8 +198,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             }
         case "access":
             send(["type": "access", "granted": Engine.hasFullDiskAccess()])
+        case "ignore":
+            // Elenco dei file che non sono resti. Una modifica alla volta, nell'ordine dei clic.
+            var args = [Engine.resource("uninstall.sh"), "--ignored", "--porcelain"]
+            for path in body["add"] as? [String] ?? [] { args += ["--ignore", path] }
+            for path in body["remove"] as? [String] ?? [] { args += ["--unignore", path] }
+            let list = args
+            ignoreQueue.async {
+                var found: [String] = []
+                let result = Engine.run("/bin/sh", list) { line in
+                    if line.hasPrefix("IGNORED\t") { found.append(String(line.dropFirst(8))) }
+                }
+                let paths = found
+                DispatchQueue.main.async {
+                    self.send(["type": "ignored", "paths": paths, "ok": result.code == 0, "log": result.errors])
+                }
+            }
         case "openSettings":
-            // macOS può riavviare Estirpa appena dai il permesso: ricorda dove eravamo.
+            // macOS può riavviare Nebula appena dai il permesso: ricorda dove eravamo.
             if let path = body["path"] as? String { UserDefaults.standard.set(path, forKey: pendingKey) }
             if body["silent"] as? Bool == true { break }
             if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") {
@@ -322,7 +358,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             return
         }
         let list = FileManager.default.temporaryDirectory
-            .appendingPathComponent("estirpa-" + UUID().uuidString + ".txt")
+            .appendingPathComponent("nebula-" + UUID().uuidString + ".txt")
         do {
             try (items.joined(separator: "\n") + "\n").write(to: list, atomically: true, encoding: .utf8)
         } catch {
@@ -359,7 +395,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         let helper = Process()
         helper.executableURL = URL(fileURLWithPath: "/bin/sh")
         helper.arguments = ["-c", "while kill -0 \"$1\" 2>/dev/null; do sleep 0.2; done; /usr/bin/open \"$2\"",
-                            "estirpa", String(ProcessInfo.processInfo.processIdentifier), Bundle.main.bundlePath]
+                            "nebula", String(ProcessInfo.processInfo.processIdentifier), Bundle.main.bundlePath]
         try? helper.run()
         NSApp.terminate(nil)
     }

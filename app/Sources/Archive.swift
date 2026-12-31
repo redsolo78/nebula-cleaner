@@ -9,7 +9,7 @@ enum Archive {
 
     static var folder: URL {
         return URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true)
-            .appendingPathComponent("Library/Application Support/Estirpa", isDirectory: true)
+            .appendingPathComponent("Library/Application Support/Nebula Cleaner", isDirectory: true)
     }
     static var downloaded: URL { return folder.appendingPathComponent("residui.tsv") }
     static var bundled: URL { return URL(fileURLWithPath: Engine.resource("residui.tsv")) }

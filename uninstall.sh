@@ -1,5 +1,5 @@
 #!/bin/sh
-# macOS App Uninstaller - POSIX /bin/sh  (v2.8)
+# macOS App Uninstaller - POSIX /bin/sh  (v3.1)
 #
 # Accesso completo al disco (FDA):
 #   con --delete lo script richiede che il terminale abbia l'Accesso completo al disco;
@@ -22,13 +22,16 @@
 #   --forget-pkg    esegue pkgutil --forget sulle ricevute trovate
 #   --leftovers     l'app non c'è più: cerca solo i resti (NomeApp senza percorso)
 #   --orphans       trova da solo i resti di app che non ci sono più (senza NomeApp)
+#   --ignore PATH   questo file non è un resto: --orphans non lo propone più (ripetibile)
+#   --unignore PATH toglie un file da quell'elenco (ripetibile)
+#   --ignored       mostra l'elenco
 #   --trash         sposta i dati nel Cestino invece di cancellarli (cache e log no)
 #   --history       elenca le eliminazioni che si possono annullare
 #   --restore ID    rimette al loro posto i file di quell'eliminazione, se sono ancora nel Cestino
 #   --bundle-id ID  usa questo bundle ID invece di ricavarlo dall'app
 #   --verbose, -v   output dettagliato
 #   --keep-fda      non revocare a fine script l'Accesso completo al disco del terminale
-#   --porcelain     output per programmi (TSV su stdout), usato dall'app Estirpa
+#   --porcelain     output per programmi (TSV su stdout), usato dall'app Nebula Cleaner
 #   --only FILE     tocca solo i percorsi elencati nel file, uno per riga, senza altre conferme
 #   --trace         set -x
 #   --help, -h      questo aiuto
@@ -37,17 +40,19 @@
 # non deve interrompere la rimozione a metà. Gli errori sono gestiti uno per uno.
 set -u
 
-DELETE=0; FORCE=0; KILL=0; FORGET=0; VERBOSE=0; KEEP_FDA=0; PORCELAIN=0; ONLY=""; SUDO_DENIED=0; LEFTOVERS=0; TRASH=0; HISTORY=0; RESTORE=""; ORPHANS=0; OWN=""
+DELETE=0; FORCE=0; KILL=0; FORGET=0; VERBOSE=0; KEEP_FDA=0; PORCELAIN=0; ONLY=""; SUDO_DENIED=0; LEFTOVERS=0; TRASH=0; HISTORY=0; RESTORE=""; ORPHANS=0; OWN=""; IGN_ADD=""; IGN_DEL=""; IGN_LIST=0
 FDA_REVOKE=0
 CAND=""; UNIQ=""; MATCHES=""; PKG_TMP=""; INST=""; CASK=""; EXTRA=""; DONE=""
 APP_ARG=""; BUNDLE_ID=""
 MIN_NAME_LEN=4          # sotto questa lunghezza niente ricerca per nome (troppo generica)
 TAB="$(printf '\t')"
+NL='
+'
 
 log(){ printf '%s\n' "$*" >&2; }
 vlog(){ [ "$VERBOSE" -eq 1 ] || return 0; log "$*"; }
 die(){ log "Errore: $*"; exit 1; }
-usage(){ /usr/bin/sed -n '2,34p' "$0" | /usr/bin/sed 's/^# \{0,1\}//'; }
+usage(){ /usr/bin/sed -n '2,37p' "$0" | /usr/bin/sed 's/^# \{0,1\}//'; }
 
 # Argomenti originali, già tra apici: servono per rilanciare lo stesso comando
 quote(){ printf "'%s'" "$(printf '%s' "$1" | /usr/bin/sed "s/'/'\\\\''/g")"; }
@@ -65,6 +70,16 @@ while [ $# -gt 0 ]; do
     --trash) TRASH=1 ;;
     --history) HISTORY=1 ;;
     --orphans) ORPHANS=1 ;;
+    --ignored) IGN_LIST=1 ;;
+    --ignore|--unignore)
+      [ $# -ge 2 ] || die "manca il valore per $1"
+      case "$2" in
+        *"$NL"*|*"$TAB"*) die "percorso non valido" ;;
+        "$HOME"/?*|/Library/?*|/Users/Shared/?*) ;;
+        *) die "serve un percorso completo dentro la tua cartella o /Library: $2" ;;
+      esac
+      if [ "$1" = "--ignore" ]; then IGN_ADD="$IGN_ADD${2%/}$NL"; else IGN_DEL="$IGN_DEL${2%/}$NL"; fi
+      IGN_LIST=1; shift ;;
     --restore)
       [ $# -ge 2 ] || die "manca il valore per --restore (vedi --history)"
       shift; RESTORE="$1"
@@ -119,7 +134,19 @@ asroot(){
 # Un file per eliminazione. Prima riga: "#", nome, bundle ID, data, cartella nel Cestino. Poi:
 #   F, percorso originale, percorso nel Cestino, proprietario, byte     (file o cartella)
 #   L, percorso originale, destinazione                                 (collegamento)
-STORE="$HOME/Library/Application Support/Estirpa/storico"
+STORE="$HOME/Library/Application Support/Nebula Cleaner/storico"
+# Fino alla 2.8 l'app si chiamava Estirpa: lo storico passa alla cartella nuova, senza sovrascrivere niente
+OLD="$HOME/Library/Application Support/Estirpa"
+if [ -d "$OLD/storico" ] && [ ! -L "$OLD" ] && [ ! -L "$OLD/storico" ]; then
+  if mkdir -p "$STORE" 2>/dev/null; then
+    for f in "$OLD/storico"/*.tsv; do
+      [ -f "$f" ] && [ ! -e "$STORE/$(basename "$f")" ] || continue
+      mv "$f" "$STORE/" 2>/dev/null || true
+    done
+    rm -f "$OLD/residui.tsv" 2>/dev/null || true
+    rmdir "$OLD/storico" "$OLD" 2>/dev/null || true
+  fi
+fi
 if [ "$HISTORY" -eq 1 ]; then
   for f in "$STORE"/*.tsv; do
     [ -f "$f" ] || continue
@@ -132,13 +159,37 @@ if [ "$HISTORY" -eq 1 ]; then
   exit 0
 fi
 
-[ "$ORPHANS" -eq 1 ] || [ -n "$RESTORE" ] || [ -n "$APP_ARG" ] || [ -n "$BUNDLE_ID" ] || die "specifica un .app o --bundle-id <id> (vedi --help)"
+[ "$ORPHANS" -eq 1 ] || [ "$IGN_LIST" -eq 1 ] || [ -n "$RESTORE" ] || [ -n "$APP_ARG" ] || [ -n "$BUNDLE_ID" ] || die "specifica un .app o --bundle-id <id> (vedi --help)"
 [ "$(/usr/bin/uname -s)" = "Darwin" ] || die "questo script funziona solo su macOS"
 
 # Niente sudo: con sudo $HOME diventa /var/root e i residui in ~/Library non si trovano.
 # Lo script usa sudo da solo, e solo per i file in /Library.
 if [ "$(/usr/bin/id -u)" -eq 0 ]; then
   die "non lanciarlo con sudo (\$HOME sarebbe ${HOME:-?}, non la tua home). Usa: ./$(basename "$0") ... — chiederà la password solo se serve."
+fi
+
+# --- File che la persona ha detto di tenere: --orphans non li propone ---
+IGNORE="$HOME/Library/Application Support/Nebula Cleaner/esclusi.txt"
+if [ "$IGN_LIST" -eq 1 ]; then
+  if [ -n "$IGN_ADD$IGN_DEL" ]; then
+    mkdir -p "$(dirname "$IGNORE")" || die "non riesco a creare la cartella di $IGNORE"
+    [ -f "$IGNORE" ] || : > "$IGNORE" || die "non riesco a scrivere $IGNORE"
+    # prima si scrive a parte, poi si sostituisce: un errore a metà non rovina l'elenco
+    A="$IGN_ADD" D="$IGN_DEL" /usr/bin/awk '
+      function put(p){ if (p!="" && !(tolower(p) in del) && !seen[tolower(p)]++) print p }
+      BEGIN { n=split(ENVIRON["D"],d,"\n"); for (i=1;i<=n;i++) if (d[i]!="") del[tolower(d[i])]=1 }
+      { put($0) }
+      END { n=split(ENVIRON["A"],a,"\n"); for (i=1;i<=n;i++) put(a[i]) }' "$IGNORE" > "$IGNORE.$$" && mv -f "$IGNORE.$$" "$IGNORE" \
+      || { rm -f "$IGNORE.$$"; die "non riesco a scrivere $IGNORE"; }
+  fi
+  if [ -f "$IGNORE" ]; then
+    while IFS= read -r p || [ -n "$p" ]; do
+      [ -n "$p" ] || continue
+      if [ "$PORCELAIN" -eq 1 ]; then emit IGNORED "$p"; else printf '%s\n' "$p"; fi
+    done < "$IGNORE"
+  fi
+  emit END
+  exit 0
 fi
 
 # Bundle ID: solo caratteri ammessi, così è sicuro usarlo in glob e query
@@ -174,7 +225,7 @@ term_app_name(){
     com.googlecode.iterm2)  echo "iTerm2" ;;
     com.mitchellh.ghostty)  echo "Ghostty" ;;
     dev.warp.Warp-Stable)   echo "Warp" ;;
-    it.redsolo78.estirpa)   echo "Estirpa" ;;
+    it.redsolo78.nebula-cleaner) echo "Nebula Cleaner" ;;
     com.microsoft.VSCode)   echo "Visual Studio Code" ;;
     *)                      echo "il tuo terminale" ;;
   esac
@@ -535,9 +586,9 @@ std_library(){
 }
 add_path(){ { [ -e "$2" ] || [ -L "$2" ]; } || return 0; printf '%s\t%s\n' "$1" "$2" >> "$CAND"; }
 DB="$(dirname "$0")/residui.tsv"
-# Estirpa può averne scaricato uno più recente: vale quello con la data maggiore
+# Nebula Cleaner può averne scaricato uno più recente: vale quello con la data maggiore
 db_date(){ /usr/bin/head -n 3 "$1" 2>/dev/null | /usr/bin/sed -n 's/^# Aggiornato: \([0-9][0-9-]*\)$/\1/p'; }
-DB_NEW="$HOME/Library/Application Support/Estirpa/residui.tsv"
+DB_NEW="$HOME/Library/Application Support/Nebula Cleaner/residui.tsv"
 if [ -f "$DB_NEW" ]; then
   D1="$(db_date "$DB")"; D2="$(db_date "$DB_NEW")"
   if [ -n "$D2" ] && [ "$D1" != "$D2" ] && [ "$(printf '%s\n%s\n' "$D1" "$D2" | /usr/bin/sort | /usr/bin/tail -n 1)" = "$D2" ]; then DB="$DB_NEW"; fi
@@ -1120,6 +1171,29 @@ fi   # ricerca per una singola app
       if (!skip) print tag[k] "\t" path[k]
     }
   }' "$CAND" | /usr/bin/awk -F "$TAB" '{ o=($1=="APP")?1:($1=="BID")?2:($1=="COPY")?3:4; print o "\t" $0 }' | /usr/bin/sort -s -n -k1,1 | /usr/bin/cut -f2- > "$UNIQ"
+
+# Ultimo controllo su tutto quello che è stato trovato, da qualunque parte arrivi:
+# - preferenze di macOS che non si chiamano com.apple.* (l'archivio può attribuirle a un'app dal nome simile);
+# - per i resti orfani, i file esclusi dalla persona, quello che contengono e le cartelle che li contengono.
+LIST=/dev/null; if [ "$ORPHANS" -eq 1 ] && [ -f "$IGNORE" ]; then LIST="$IGNORE"; fi
+/usr/bin/awk -F "$TAB" -v list="$LIST" '
+  BEGIN {
+    n=split("contextstoreagent loginwindow pbs diagnostics_agent mobilemeaccounts familycircled knowledge-agent mbuseragent siriknowledged askpermissiond nsurlsessiond icloudmailagent systemuiserver sharedfilelistd .globalpreferences .globalpreferences_m", a, " ")
+    for (i=1;i<=n;i++) mac[a[i]]=1
+    while ((getline line < list) > 0) if (line!="") keep[++k]=tolower(line)
+  }
+  {
+    p=tolower($2); n=split(p,c,"/"); b=c[n]
+    if (p ~ /\/library\/preferences\/(byhost\/)?[^\/]*$/) {
+      sub(/\.plist(\..*)?$/, "", b); sub(/\.[0-9a-f]+-[0-9a-f]+-[0-9a-f]+-[0-9a-f]+-[0-9a-f]+$/, "", b)
+      if (b in mac) next
+    }
+    for (i=1;i<=k;i++) if (p==keep[i] || index(p, keep[i] "/")==1 || index(keep[i], p "/")==1) next
+    print
+  }' "$UNIQ" > "$CAND" && /bin/cat "$CAND" > "$UNIQ" || die "controllo finale non riuscito: mi fermo senza toccare niente"
+if [ "$ORPHANS" -eq 1 ] && [ -f "$IGNORE" ]; then
+  while IFS= read -r p || [ -n "$p" ]; do [ -z "$p" ] || emit IGNORED "$p"; done < "$IGNORE"
+fi
 
 # --- Header ---
 printf "=== TARGET ===\n"

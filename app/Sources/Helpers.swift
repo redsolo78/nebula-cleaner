@@ -3,7 +3,7 @@ import Foundation
 /// Motore: lancia uninstall.sh --porcelain, che scrive
 /// una riga per evento, campi separati da TAB.
 enum Engine {
-    static let bundleID = "it.redsolo78.estirpa"
+    static let bundleID = "it.redsolo78.nebula-cleaner"
 
     static func resource(_ name: String) -> String {
         return (Bundle.main.resourcePath ?? "") + "/" + name
@@ -40,7 +40,7 @@ enum Engine {
         let killer = Process()
         killer.executableURL = URL(fileURLWithPath: "/bin/sh")
         killer.arguments = ["-c", "k(){ for c in $(/usr/bin/pgrep -P \"$1\"); do (k \"$c\"); kill \"$c\" 2>/dev/null; done; }; k \"$1\"; kill \"$1\" 2>/dev/null",
-                            "estirpa", String(process.processIdentifier)]
+                            "nebula", String(process.processIdentifier)]
         if (try? killer.run()) != nil { killer.waitUntilExit() } else { process.terminate() }
     }
 
@@ -55,7 +55,7 @@ enum Engine {
     /// Lancia un comando e consegna ogni riga di stdout. Blocca: va chiamata fuori dal main thread.
     static func run(_ launchPath: String, _ args: [String], onStart: (Process) -> Void = { _ in }, onLine: (String) -> Void) -> (code: Int32, errors: String) {
         let errURL = FileManager.default.temporaryDirectory
-            .appendingPathComponent("estirpa-" + UUID().uuidString + ".log")
+            .appendingPathComponent("nebula-" + UUID().uuidString + ".log")
         FileManager.default.createFile(atPath: errURL.path, contents: nil)
         defer { try? FileManager.default.removeItem(at: errURL) }
 
@@ -132,7 +132,7 @@ enum Engine {
         return kb * 1024
     }
 
-    /// App disinstallabili: niente app di sistema, niente Estirpa stessa.
+    /// App disinstallabili: niente app di sistema, niente Nebula stessa.
     static func installedApps() -> [String] {
         let fm = FileManager.default
         var found: [String] = []

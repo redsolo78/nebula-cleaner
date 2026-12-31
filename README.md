@@ -6,23 +6,24 @@ Di default è in **dry-run**: mostra cosa cancellerebbe senza toccare nulla.
 > **In prova.** Cancella file: controlla sempre l'elenco e aspetta qualche giorno prima di svuotare il Cestino.
 > Per antivirus, VPN e app con estensioni di sistema usa il disinstallatore ufficiale. Nessuna garanzia.
 
-## Estirpa, l'app con finestra
+## Nebula Cleaner, l'app con finestra
 
-![Ricerca dei resti orfani, con dati di esempio](immagini/resti-orfani.png)
+![Un'app e i suoi residui, con dati di esempio](immagini/analisi.jpg)
 
-Scegli un'app o trascinala nella finestra: al centro compare il suo ologramma, attorno i residui come archi
-su due anelli (interno `~/Library`, esterno `/Library`), più lunghi se pesano di più.
+Scegli un'app o trascinala nella finestra: la sua icona compare sul chip innestato nel cervello e ogni residuo è un elettrodo.
+Azzurro vuol dire sicuro, ambra da controllare, spento non selezionato, rosso non rimosso. Se i residui sono più di dieci,
+l'ultimo elettrodo raccoglie i più piccoli: l'elenco a destra li mostra sempre tutti.
 Le app si scelgono dal cilindro o dall'alveare, dove le più pesanti stanno al centro.
-Decidi cosa togliere e tieni premuto **Estirpa**. Sotto usa sempre `uninstall.sh`.
+Decidi cosa togliere e tieni premuto **Elimina**. Sotto usa sempre `uninstall.sh`.
 
 ```sh
-./app/crea-app.sh     # compila e installa Estirpa.app in /Applications
+./app/crea-app.sh     # compila e installa Nebula Cleaner.app in /Applications
 ```
 
 Servono gli strumenti da riga di comando di Apple (`xcode-select --install`) e macOS 12 o successivo.
 I dati vanno nel Cestino, in una cartella con i percorsi originali; cache e log vengono cancellati.
 Per un'app già eliminata, scrivine il nome nella ricerca e premi **Cerca i resti**.
-L'Accesso completo al disco va dato a **Estirpa**, non al Terminale. Dopo ogni ricompilazione va dato di nuovo.
+L'Accesso completo al disco va dato a **Nebula Cleaner**, non al Terminale. Dopo ogni ricompilazione va dato di nuovo.
 
 ## Uso da Terminale
 
@@ -46,11 +47,14 @@ L'Accesso completo al disco va dato a **Estirpa**, non al Terminale. Dopo ogni r
 | `--keep-fda` | Non revoca a fine script l'Accesso completo al disco |
 | `--verbose`, `-v` | Output dettagliato |
 | `--orphans` | Trova da solo i resti di app che non ci sono più |
+| `--ignore PATH` | Quel file non è un resto: `--orphans` non lo propone più (ripetibile) |
+| `--unignore PATH` | Toglie un file dagli esclusi (ripetibile) |
+| `--ignored` | Elenca gli esclusi |
 | `--leftovers` | L'app non c'è più: cerca solo i resti |
 | `--trash` | Sposta i dati nel Cestino invece di cancellarli (cache e log no) |
 | `--history` | Elenca le eliminazioni che si possono annullare |
 | `--restore ID` | Rimette i file al loro posto, se sono ancora nel Cestino |
-| `--porcelain` | Output per programmi (TSV su stdout), usato da Estirpa |
+| `--porcelain` | Output per programmi (TSV su stdout), usato da Nebula Cleaner |
 | `--only FILE` | Tocca solo i percorsi elencati nel file, uno per riga, senza altre conferme |
 | `--trace` | `set -x` |
 | `--help`, `-h` | Aiuto |
@@ -118,24 +122,40 @@ Saved Application State, Application Scripts, Logs, WebKit, Cookies, LaunchAgent
 I file che potrebbero servire ad altre app dello stesso produttore sono segnati *da controllare* e non vengono preselezionati.
 Non cerca nel Portachiavi, in iCloud Drive e nei tuoi documenti.
 
-L'archivio si aggiorna da solo: ogni settimana GitHub lo rigenera nel ramo `archivio` ed Estirpa, all'avvio, scarica quello nuovo
+L'archivio si aggiorna da solo: ogni settimana GitHub lo rigenera nel ramo `archivio` ed Nebula Cleaner, all'avvio, scarica quello nuovo
 (al massimo una volta al giorno). Se qualcosa non torna tiene quello che ha. Scarica soltanto: non invia dati sulle tue app.
 A mano: `sh strumenti/genera-archivio.sh CARTELLA_HOMEBREW_CASK residui.tsv nuovo.tsv`.
 
 ## Resti orfani
+
+![Resti orfani, con dati di esempio](immagini/resti-orfani.jpg)
 
 **Trova resti orfani** (o `./uninstall.sh --orphans`) cerca da solo i dati di app che non hai più. Un file è proposto solo se nessuna
 app presente sul Mac lo riconosce come suo. È *sicuro* se lo identifica l'archivio o se sta in una cartella che solo le app creano;
 è *da controllare* se hai ancora app dello stesso produttore, se è una cartella nascosta o se il programma collegato esiste ancora.
 Niente è preselezionato. Le cartelle dal nome sconosciuto non vengono elencate: non c'è modo di sapere di chi siano.
 
+Se un file proposto ti serve, premi **Non è un resto**: non ricompare più. Li ritrovi, e puoi rimetterli, da **Esclusi** nella stessa
+schermata. L'elenco è in `~/Library/Application Support/Nebula Cleaner/esclusi.txt`.
+
 ## Tornare indietro
 
-Ogni eliminazione resta annotata in `~/Library/Application Support/Estirpa/storico`. Finché non svuoti il Cestino,
+Ogni eliminazione resta annotata in `~/Library/Application Support/Nebula Cleaner/storico`. Finché non svuoti il Cestino,
 **Ripristina** (o `./uninstall.sh --history` e `./uninstall.sh --restore ID`) rimette i file al loro posto.
 Non sovrascrive mai un file che esiste già. Cache, log, permessi di privacy e ricevute di installazione non tornano.
 
 ## Changelog
+
+### v3.1
+- Resti orfani: **Non è un resto** esclude un file, che non viene più proposto.
+- I percorsi nell'elenco si possono selezionare e copiare; **Mostra nel Finder** apre la cartella.
+- Le preferenze di macOS che non si chiamano `com.apple.*` (es. `ContextStoreAgent.plist`) non vengono più attribuite ad altre app.
+
+### v3.0.1
+- La finestra si sposta trascinandola dalla fascia in alto.
+
+### v3.0
+- Nuova grafica e nuovo nome: Estirpa diventa Nebula Cleaner. Lo storico delle eliminazioni passa da solo alla versione nuova.
 
 ### v2.8
 - L'archivio dei residui si aggiorna da solo.

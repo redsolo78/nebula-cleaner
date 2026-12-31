@@ -235,7 +235,7 @@ function spectrum() {
   W.list.forEach((a, i) => {
     const k = Math.max(0, 1 - Math.abs(i - W.pos));
     const bh = 4 + (h - 14) * Math.sqrt((a.size || 0) / max);
-    x.fillStyle = k > .5 ? '#8fdcff' : '#3f5f9c';
+    x.fillStyle = k > .5 ? '#7fe3ff' : 'rgba(200,225,235,.42)';
     x.fillRect(x0 + step * (i + .5) - 1.5 - k, h - bh, 3 + k * 2, bh);
   });
 }
@@ -259,221 +259,106 @@ $('#pick').onclick = () => post('pick');
 $('#analyze').onclick = analyze;
 $('#leftovers').onclick = () => post('scan', { path: LEFT + $('#search').value.trim() });
 
-/* ---------- Palco: ologramma, anelli, particelle ---------- */
-const TAU = Math.PI * 2;
-let sharp = null, frame = 0, holo = [], dust = [], sweep = 0, tilt = { x: 0, y: 0, tx: 0, ty: 0 }, born = 0;
-const G = () => {
-  const w = innerWidth - PANEL, h = innerHeight, r = Math.min(h * .335, w * .315);
-  return { w, h, cx: w / 2, cy: h * .51, r1: r * .74, r2: r, core: r * .82 };
-};
-/* L'icona diventa una nuvola di punti, ognuno col colore del suo pixel, poi torna nitida */
-const GRAIN = 80;
-function points(img) {
-  const n = GRAIN, c = el('canvas', { width: n, height: n }), x = c.getContext('2d', { willReadFrequently: true });
-  x.imageSmoothingQuality = 'high';
-  x.drawImage(img, 0, 0, n, n);
-  const px = x.getImageData(0, 0, n, n).data;
-  const out = [];
-  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-    const k = (j * n + i) * 4;
-    if (px[k + 3] < 90) continue;
-    const lum = (px[k] * .3 + px[k + 1] * .6 + px[k + 2] * .1) / 255, a = Math.random() * TAU, far = .9 + Math.random() * 1.6;
-    // i pixel scuri si schiariscono, altrimenti sparirebbero sul fondo
-    const up = v => Math.round(v + (150 - v) * Math.max(0, .42 - lum));
-    out.push({ u: (i + .5) / n - .5, v: (j + .5) / n - .5, z: (lum - .5) * .34, c: `rgb(${up(px[k])},${up(px[k + 1])},${up(px[k + 2])})`,
-      su: Math.cos(a) * far, sv: Math.sin(a) * far, d: Math.random() * .45, vx: 0, vy: 0 });
-  }
-  return out;
-}
+/* ---------- Palco: chip, elettrodi, etichette (il disegno è in palco.js) ---------- */
+let frame = 0, finale = 0;
+const PLUGS = 10;
 function makeHolo(src) {
   const img = new Image(), app = S.app;
-  img.onload = () => {
-    if (S.app !== app) return;
-    sharp = img;
-    holo = points(img);
-    born = performance.now(); redraw();
-  };
+  img.onload = () => { if (S.app !== app) return; Stage.icon(img); S.face = true; redraw(); };
   img.src = src;
 }
-/* Fine: le particelle si ricompongono nello spazio eliminato */
-let finale = 0;
+/* Fine: sul chip compare lo spazio eliminato */
 function celebrate(total) {
   const app = S.app;
-  S.end = { t: performance.now() + (calm ? 0 : 350) };
+  S.end = { ready: false };
   finale = setTimeout(() => {
     if (S.app !== app || !S.end) return;
-    const n = 720, c = el('canvas', { width: n, height: n }), x = c.getContext('2d');
-    x.textAlign = 'center'; x.fillStyle = '#e6f0ff';
-    const font = px => { x.font = `300 ${px}px Saira, sans-serif`; };
-    font(200); font(Math.min(200, 200 * (n * .94) / x.measureText(total).width));
-    x.fillText(total, n / 2, n * .53);
-    x.fillStyle = '#9db3da'; x.font = '400 62px Saira, sans-serif'; x.fillText('eliminati', n / 2, n * .68);
-    S.end.ready = true;
-    sharp = c;
-    holo = [...holo.filter(p => p.free), ...points(c).map(p => ({ ...p, z: 0 }))];
-    born = performance.now(); redraw();
+    Stage.text(total, 'eliminati'); S.end.ready = true; redraw();
   }, calm ? 0 : 750);
   redraw();
 }
-function layout() {
-  const g = G();
-  const ring = (list, r) => {
-    if (!list.length) return;
-    // lunghezza dell'arco in base al peso, compressa per lasciare visibili i piccoli
-    const weight = list.map(i => Math.pow(Math.max(i.size, 4e3), .3)), sum = weight.reduce((a, b) => a + b, 0);
-    const gap = Math.min(.07, 1.6 / list.length), room = TAU - gap * list.length, span = Math.min(room, .62 * list.length + .3);
-    const order = list.map((_, i) => i).sort((a, b) => rng(list[a].path)() - rng(list[b].path)());
-    let a = -Math.PI / 2 + (r === g.r2 ? .5 : 0), slack = (TAU - span) / list.length;
-    for (const i of order) { const len = span * weight[i] / sum; list[i].a0 = a; list[i].a1 = a + len; list[i].r = r; a += len + slack; }
-  };
-  const marks = S.items.filter(i => i.layer !== 'top');
-  ring(marks.filter(i => i.layer === 'user'), g.r1);
-  ring(marks.filter(i => i.layer === 'system'), g.r2);
-  // etichette in due colonne, collegate all'arco
-  const max = Math.floor((g.h - 168) / 46), side = { l: [], r: [] };
-  for (const it of [...marks].sort((a, b) => b.size - a.size)) {
-    it.mid = (it.a0 + it.a1) / 2; it.lab = null;
-    const s = Math.cos(it.mid) < 0 ? 'l' : 'r', o = s === 'l' ? 'r' : 'l';
-    if (side[s].length < max) side[s].push(it); else if (it.node) it.node.hidden = true;
+/* Un elettrodo per ogni residuo, dal più pesante. Se non bastano, l'ultimo raccoglie gli altri. */
+function makePlugs() {
+  const sum = l => l.reduce((t, i) => t + i.size, 0);
+  let all = S.groups ? S.groups.map(g => ({ name: g.name, items: g.items })) : S.items.filter(i => i.layer !== 'top').map(i => ({ name: i.owner || labelOf(i.path), tip: tilde(i.path), items: [i] }));
+  all.forEach(p => { p.size = sum(p.items); });
+  all.sort((a, b) => b.size - a.size);
+  if (all.length > PLUGS) { const rest = all.splice(PLUGS - 1); all.push({ name: `Altri ${rest.length}`, items: rest.flatMap(p => p.items), size: rest.reduce((t, p) => t + p.size, 0) }); }
+  S.plugs = all;
+  all.forEach((p, i) => {
+    p.doubt = p.items.every(x => x.tag === 'NAME'); p.born = performance.now() + 350 + i * 110;
+    p.node = el('button', { className: 'tag' + (p.doubt ? ' doubt' : ''), title: p.tip || p.items.slice(0, 12).map(x => tilde(x.path)).join('\n') }, el('span', { textContent: p.name }), el('b', { textContent: bytes(p.size) }));
+    p.node.onclick = () => { if (S.phase !== 'choose') return; const v = !p.items.every(x => x.on); p.items.forEach(x => { x.on = v; }); refresh(); redraw(); };
+    const hot = v => () => { p.hot = v; p.node.classList.toggle('hot', v); p.items.forEach(x => x.row?.classList.toggle('hot', v)); redraw(); };
+    p.node.onmouseenter = p.node.onfocus = hot(true); p.node.onmouseleave = p.node.onblur = hot(false);
+    for (const x of p.items) x.plug = p;
+    $('#labels').append(p.node);
+  });
+}
+const alive = p => p.items.some(i => i.state !== 'gone');
+function lamp(p, now) {
+  if (!p || now < p.born) return { k: 0, c: ICE };
+  const bad = p.items.some(i => i.state === 'bad'), on = p.items.filter(i => i.on && i.state !== 'gone').length;
+  const k = bad ? 2 : !on || !alive(p) ? 0 : .55 + .45 * on / p.items.length;
+  return { k: p.hot && alive(p) ? Math.max(.35, k * 1.7) : k, c: bad ? RED : p.doubt ? AMBER : ICE };
+}
+/* Etichette in due colonne ai lati, più una in alto: stessa disposizione a ogni misura della finestra */
+function place(close) {
+  const w = innerWidth - PANEL, h = innerHeight, k = Math.min(w / 554, h / 580), slots = close ? SLOTS.near : SLOTS.wide, col = { l: [], r: [], t: [] };
+  (S.plugs || []).forEach((p, i) => {
+    const slot = slots[i], [ax, ay] = Stage.at(i, close);
+    p.at = null; p.node.classList.toggle('away', !slot);
+    if (!slot) return;
+    p.side = slot[0]; p.y = h / 2 + (slot[1] + 13 - 290) * k; p.x = slot[2] ? w / 2 + (slot[2] - 277) * k : 0; p.ax = ax; p.ay = ay;
+    col[p.side].push(p);
+  });
+  for (const side of ['l', 'r']) {
+    const list = col[side].sort((a, b) => a.y - b.y), top = side === 'l' ? 98 : 60, end = h - 34;
+    let y = top - 28; for (const p of list) y = p.y = Math.max(p.y, y + 28);
+    let lim = end + 28; for (const p of [...list].reverse()) lim = p.y = Math.min(p.y, lim - 28);
   }
-  for (const s of ['l', 'r']) {
-    const col = side[s].sort((a, b) => Math.sin(a.mid) * a.r - Math.sin(b.mid) * b.r), top = 100, bot = g.h - 84;
-    let y = top - 46;
-    for (const it of col) { it.ly = Math.max(y + 46, Math.min(bot, g.cy + Math.sin(it.mid) * it.r * 1.15)); y = it.ly; }
-    let lim = bot + 46;
-    for (const it of [...col].reverse()) { it.ly = Math.min(it.ly, lim - 46); lim = it.ly; }
-    for (const it of col) if (it.node) {
-      it.node.hidden = false; it.node.classList.toggle('right', s === 'r');
-      it.node.style.top = it.ly - 19 + 'px';
-      it.node.style.left = s === 'l' ? EDGE + 'px' : 'auto'; it.node.style.right = s === 'r' ? PANEL + EDGE + 'px' : 'auto';
-      it.lab = { s, w: it.node.offsetWidth || 90 };
-    }
+  for (const p of [...col.l, ...col.r, ...col.t]) {
+    const bw = p.node.offsetWidth, x = p.side === 'l' ? EDGE - 4 : p.side === 'r' ? w - EDGE + 4 - bw : p.x;
+    p.node.style.transform = `translate(${Math.round(x)}px,${Math.round(p.y - 13)}px)`;
+    p.at = { l: x, r: x + bw, t: p.y - 13, b: p.y + 13 };
   }
 }
-const tone = it => !it.on ? '#47639a' : it.tag === 'NAME' ? '#ffc56e' : '#8fdcff';
+function wires(x, now, show) {
+  for (const p of S.plugs || []) {
+    if (!p.at || !alive(p) || now < p.born) continue;
+    const r = p.at, c = p.items.some(i => i.state === 'bad') ? '#ff5a72' : p.doubt ? '#ffb04a' : '#7fe3ff', on = p.items.some(i => i.on);
+    let a = Math.max(r.l + 4, Math.min(p.ax, r.r - 4)), b = Math.max(r.t + 1, Math.min(p.ay, r.b - 1));
+    if (b > r.t + 1 && b < r.b - 1) a = p.ax < r.l ? r.l - 2 : r.r + 4;
+    const d = Math.hypot(p.ax - a, p.ay - b) || 1;
+    x.globalAlpha = show * (p.hot ? 1 : on ? .75 : .35); x.strokeStyle = x.fillStyle = c; x.lineWidth = p.hot ? 1.5 : 1;
+    x.beginPath(); x.moveTo(a, b); x.lineTo(p.ax - (p.ax - a) * 7 / d, p.ay - (p.ay - b) * 7 / d); x.stroke();
+    x.beginPath(); x.arc(p.ax, p.ay, 7, 0, 7); x.stroke();
+    if (on) { x.beginPath(); x.arc(p.ax, p.ay, 2, 0, 7); x.fill(); }
+  }
+  x.globalAlpha = 1;
+}
 function paint(now) {
   frame = 0;
-  const x = fit($('#stage'), innerWidth, innerHeight), g = G();
-  if (S.view !== 'scan') return backdrop(x);
-  let moving = false;
-  tilt.x += (tilt.tx - tilt.x) * .12; tilt.y += (tilt.ty - tilt.y) * .12;
-  if (Math.abs(tilt.tx - tilt.x) + Math.abs(tilt.ty - tilt.y) > .004) moving = true;
-
-  // anelli e tacche
-  x.lineWidth = 1; x.strokeStyle = '#2b4476';
-  for (const r of [g.r1, g.r2]) { x.beginPath(); x.arc(g.cx, g.cy, r, 0, TAU); x.stroke(); }
-  x.beginPath();
-  for (let i = 0; i < 120; i++) { const a = i / 120 * TAU, l = i % 10 ? 4 : 9; x.moveTo(g.cx + Math.cos(a) * (g.r2 + 16), g.cy + Math.sin(a) * (g.r2 + 16)); x.lineTo(g.cx + Math.cos(a) * (g.r2 + 16 + l), g.cy + Math.sin(a) * (g.r2 + 16 + l)); }
-  x.stroke();
-
-  if (S.phase === 'scan' && S.percent != null) {
-    S.shown += (S.percent - S.shown) * (calm ? 1 : .08);
-    if (Math.abs(S.percent - S.shown) > .05) moving = true;
-    const from = -Math.PI / 2, to = from + TAU * S.shown / 100;
-    x.strokeStyle = '#8fdcff';
-    x.globalAlpha = .16; x.lineWidth = 27; x.beginPath(); x.arc(g.cx, g.cy, g.r1, from, to); x.stroke();
-    x.globalAlpha = 1; x.lineWidth = 13; x.beginPath(); x.arc(g.cx, g.cy, g.r1, from, to); x.stroke();
+  const scan = S.view === 'scan', left = S.phase === 'done' && !S.end;
+  const near = scan && ((S.phase === 'choose' && S.charge > 0) || S.phase === 'pull' || (S.phase === 'done' && !!S.end && !left));
+  const waiting = (S.plugs || []).some(p => now < p.born);
+  const moving = Stage.draw({
+    scan, near, calm, amb: orph(), panel: PANEL, beam: scan && S.phase === 'scan', chip: scan && S.face ? (S.end && !S.end.ready ? 0 : 1) : 0,
+    noise: S.phase === 'pull' ? .35 : S.phase === 'choose' ? S.charge || 0 : 0, dim: scan ? 0 : C.on ? .72 : .34, soft: !scan && C.on ? 3.2 : 0,
+    leds: Array.from({ length: PLUGS }, (_, i) => lamp(S.plugs?.[i], now))
+  }, now);
+  const x = fit($('#lines'), innerWidth, innerHeight), z = Stage.view().near;
+  if (scan && S.plugs?.length) {
+    const close = z > .5, show = Math.min(1, Math.max(0, Math.abs(z - .5) * 4 - 1)) * Math.min(1, Math.max(0, Stage.V.scan * 3 - 2));
+    place(close); wires(x, now, show);
+    $('#labels').style.opacity = show;
   }
-  if (S.phase === 'scan' && !calm) {
-    sweep = now / 520; moving = true;
-    const f = x.createConicGradient ? x.createConicGradient(sweep, g.cx, g.cy) : null;
-    if (f) { f.addColorStop(0, 'rgba(143,220,255,0)'); f.addColorStop(.8, 'rgba(143,220,255,0)'); f.addColorStop(1, 'rgba(143,220,255,.42)'); x.fillStyle = f; x.beginPath(); x.arc(g.cx, g.cy, g.r2, 0, TAU); x.arc(g.cx, g.cy, g.core * .72, 0, TAU, true); x.fill(); }
-  }
-
-  // a lavoro finito gli anelli rimasti vuoti si chiudono
-  if (S.end) {
-    const t = calm ? 1 : Math.min(1, Math.max(0, (now - S.end.t) / 1300)), e = 1 - Math.pow(1 - t, 3), from = -Math.PI / 2;
-    if (t < 1) moving = true;
-    x.strokeStyle = '#8fdcff';
-    for (const [rad, w] of [[g.r1, 13], [g.r2, 3]]) {
-      if (S.items.some(i => i.r === rad && i.state !== 'gone')) continue;
-      x.globalAlpha = .16; x.lineWidth = w + 14; x.beginPath(); x.arc(g.cx, g.cy, rad, from, from + TAU * e); x.stroke();
-      x.globalAlpha = 1; x.lineWidth = w; x.beginPath(); x.arc(g.cx, g.cy, rad, from, from + TAU * e); x.stroke();
-    }
-  }
-
-  // archi
-  for (const it of S.items) {
-    if (it.r == null) continue;
-    const goal = it.state === 'gone' ? 0 : 1;
-    if (it.wait > 0) { it.wait--; moving = true; }
-    else if (it.grow !== goal) { it.grow = calm ? goal : goal ? Math.min(1, it.grow + .035) : 0; moving = true; }
-    if (!it.grow) continue;
-    const e = 1 - Math.pow(1 - it.grow, 3), c = tone(it), half = (it.a1 - it.a0) / 2 * e, w = it.on ? 13 : 7;
-    x.strokeStyle = c;
-    if (it.on) { x.globalAlpha = .16; x.lineWidth = w + 14; x.beginPath(); x.arc(g.cx, g.cy, it.r, it.mid - half, it.mid + half); x.stroke(); }
-    x.globalAlpha = 1; x.lineWidth = it.hot ? w + 8 : w;
-    x.beginPath(); x.arc(g.cx, g.cy, it.r, it.mid - half, it.mid + half); x.stroke();
-    if (it.state === 'bad') { x.strokeStyle = '#ff4f7b'; x.lineWidth = 2; x.beginPath(); x.arc(g.cx, g.cy, it.r + 13, it.mid - half, it.mid + half); x.stroke(); }
-    if (it.lab && it.grow > .6) {
-      const l = it.lab.s === 'l', ex = l ? EDGE + it.lab.w + 7 : g.w - EDGE - it.lab.w - 7;
-      const sx = g.cx + Math.cos(it.mid) * (it.r + 9), sy = g.cy + Math.sin(it.mid) * (it.r + 9);
-      const kx = l ? Math.min(sx - 6, Math.max(ex + 8, g.cx - g.r2 - 34)) : Math.max(sx + 6, Math.min(ex - 8, g.cx + g.r2 + 34));
-      x.globalAlpha = it.hot ? 1 : .5; x.strokeStyle = c; x.lineWidth = 1;
-      x.beginPath(); x.moveTo(sx, sy); x.lineTo(kx, it.ly); x.lineTo(ex, it.ly); x.stroke(); x.globalAlpha = 1;
-    }
-  }
-
-  // ologramma
-  const age = calm ? 9 : (now - born) / 1000, size = g.core * (S.end?.ready ? 1.5 : 1), dot = size / GRAIN * .8;
-  if (holo.length && age < 2.1) moving = true;
-  // a riposo si vede l'icona vera; tenendo premuto torna a sgretolarsi
-  const solid = holo.length && !holo[holo.length - 1].free ? Math.min(1, Math.max(0, (age - 1.45) / .5)) * (1 - Math.min(1, (S.charge || 0) * 4)) : 0;
-  if (solid) {
-    x.globalAlpha = solid; x.imageSmoothingQuality = 'high';
-    x.drawImage(sharp, g.cx - size / 2 + tilt.x * 3, g.cy - size / 2 + tilt.y * 3, size, size);
-  }
-  if (solid < 1) for (const p of holo) {
-    if (p.free) {
-      p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.life -= .011;
-      if (p.life <= 0) continue;
-      moving = true; x.globalAlpha = Math.min(1, p.life * 1.4); x.fillStyle = p.c; x.fillRect(p.x, p.y, dot, dot); continue;
-    }
-    const t = Math.min(1, Math.max(0, (age - p.d) / 1.05)), e = 1 - Math.pow(1 - t, 4);
-    const jit = S.charge ? (Math.random() - .5) * S.charge * 13 : 0;
-    p.x = g.cx + (p.u * e + p.su * (1 - e)) * size + p.z * tilt.x * size * .5 + jit;
-    p.y = g.cy + (p.v * e + p.sv * (1 - e)) * size + p.z * tilt.y * size * .5 + (S.charge ? (Math.random() - .5) * S.charge * 13 : 0);
-    x.globalAlpha = (.25 + .75 * e) * (1 - solid); x.fillStyle = p.c; x.fillRect(p.x - dot / 2, p.y - dot / 2, dot, dot);
-  }
-  holo = holo.filter(p => !p.free || p.life > 0);
-  if (S.charge) moving = true;
-
-  for (const p of dust) { p.x += p.vx; p.y += p.vy; p.vx *= .97; p.vy *= .97; p.life -= .017; x.globalAlpha = Math.max(0, p.life); x.fillStyle = p.c; x.fillRect(p.x, p.y, p.s, p.s); }
-  dust = dust.filter(p => p.life > 0);
-  if (dust.length) moving = true;
-  x.globalAlpha = 1;
-  if (moving) redraw();
-}
-/* Gli stessi anelli stanno già dietro l'app scelta nella schermata iniziale */
-function backdrop(x) {
-  if (C.on) return;
-  const cx = innerWidth / 2, k = (innerHeight - 296) / 2, cy = 78 + k, tick = k * .93;
-  x.strokeStyle = '#1d3463'; x.lineWidth = 1;
-  for (const r of [k * .68, k * .87]) { x.beginPath(); x.arc(cx, cy, r, 0, TAU); x.stroke(); }
-  x.beginPath();
-  for (let i = 0; i < 120; i++) { const a = i / 120 * TAU, l = i % 10 ? 4 : 9; x.moveTo(cx + Math.cos(a) * tick, cy + Math.sin(a) * tick); x.lineTo(cx + Math.cos(a) * (tick + l), cy + Math.sin(a) * (tick + l)); }
-  x.stroke();
+  if (moving || waiting) redraw();
 }
 function redraw() { if (!frame) frame = requestAnimationFrame(paint); }
-function shatter(it) {
-  if (calm || it.r == null) return;
-  const g = G(), n = Math.min(90, 14 + Math.round((it.a1 - it.a0) * 70)), c = tone(it);
-  for (let i = 0; i < n; i++) {
-    const a = it.a0 + (it.a1 - it.a0) * Math.random(), r = it.r + (Math.random() - .5) * 14, v = 1 + Math.random() * 4.5;
-    dust.push({ x: g.cx + Math.cos(a) * r, y: g.cy + Math.sin(a) * r, vx: Math.cos(a) * v, vy: Math.sin(a) * v, s: 1.5 + Math.random() * 2.5, life: .6 + Math.random() * .6, c });
-  }
-}
-function disintegrate() {
-  if (calm) { holo = []; return; }
-  const g = G();
-  for (const p of holo) {
-    const a = Math.atan2(p.y - g.cy, p.x - g.cx) + .7, v = 1 + Math.random() * 6;
-    p.free = true; p.life = .5 + Math.random() * 1; p.vx = Math.cos(a) * v; p.vy = Math.sin(a) * v;
-  }
-}
 addEventListener('pointermove', e => {
-  if (S.view !== 'scan' || calm) return;
-  const g = G(); tilt.tx = Math.max(-1, Math.min(1, (e.clientX - g.cx) / g.cx)); tilt.ty = Math.max(-1, Math.min(1, (e.clientY - g.cy) / g.cy)); redraw();
+  if (calm || S.view !== 'scan') return;
+  Stage.V.tx = -Math.max(-1, Math.min(1, e.clientX / innerWidth * 2 - 1)); Stage.V.ty = -Math.max(-1, Math.min(1, e.clientY / innerHeight * 2 - 1)); redraw();
 });
 
 /* ---------- Analisi ---------- */
@@ -487,9 +372,7 @@ function show(view) {
 function startScan(m) {
   $('#drop').hidden = true;
   if ($('#access').open) closeAccess();
-  S.app = { path: m.path, name: m.name, icon: m.icon }; S.items = []; S.running = ''; S.kill = false; S.words = null; S.percent = null; S.shown = 0; S.phase = 'scan'; $('#percent').hidden = true; S.charge = 0; S.nofda = false; S.end = null; clearTimeout(finale); $('#legend').hidden = false; $('#undo').hidden = true;
-  dust = []; holo = [];
-  $('#labels').className = orph() ? 'orph' : '';
+  S.app = { path: m.path, name: m.name, icon: m.icon }; S.items = []; S.running = ''; S.kill = false; S.words = null; S.percent = null; S.shown = 0; S.phase = 'scan'; $('#percent').hidden = true; S.charge = 0; S.nofda = false; S.end = null; S.plugs = []; S.groups = null; S.face = false; clearTimeout(finale); $('#undo').hidden = true;
   $('#labels').replaceChildren(); $('#list').replaceChildren();
   $('#panel h2').textContent = m.name;
   $('#summary').textContent = orph() ? 'Confronto le cartelle di sistema con le app che hai. Può volerci qualche minuto.' : 'Cerco le tracce nel sistema.';
@@ -502,28 +385,21 @@ function finishScan(m) {
   if (!S.app || m.path !== S.app.path || S.phase !== 'scan') return;
   S.access = m.access; $('#percent').hidden = true;
   const owner = new Map();
+  if (orph()) I.paths = [];
   for (const [type, ...f] of m.rows) {
     if (type === 'OWNER') owner.set(f[0], f[1]);
+    if (type === 'IGNORED') I.paths.push(f.join('\t'));
     if (type === 'RUNNING') S.running = f[0];
     if (type !== 'ITEM') continue;
     const [tag, size, ...rest] = f, path = rest.join('\t');
     const layer = tag === 'APP' || tag === 'COPY' ? 'top' : path.startsWith(S.home + '/') || path.startsWith('/var/folders/') ? 'user' : 'system';
-    S.items.push({ tag, path, size: +size || 0, layer, owner: owner.get(path), on: !orph() && (tag === 'APP' || tag === 'BID'), grow: 0, wait: 0, state: '' });
+    S.items.push({ tag, path, size: +size || 0, layer, owner: owner.get(path), on: !orph() && (tag === 'APP' || tag === 'BID'), state: '' });
   }
   if (!m.rows.some(r => r[0] === 'END')) return scanFailed(m.log);
   S.phase = 'choose';
   S.items.sort((a, b) => b.size - a.size);
-  S.items.forEach((it, i) => {
-    it.wait = calm ? 0 : 10 + Math.min(i, 24) * 3;
-    if (it.layer === 'top') return;
-    it.node = el('button', { className: 'tag' + (it.tag === 'NAME' ? ' doubt' : ''), title: tilde(it.path) }, el('b', { textContent: it.owner || labelOf(it.path) }), bytes(it.size));
-    it.node.style.animationDelay = calm ? '0s' : (.45 + Math.min(i, 24) * .05) + 's';
-    it.node.onclick = () => toggle(it);
-    hover(it.node, it);
-    $('#labels').append(it.node);
-  });
   $('#panel footer').hidden = false;
-  drawList(); layout(); refresh(); redraw();
+  drawList(); makePlugs(); refresh(); redraw();
 }
 function scanFailed(log) {
   S.phase = 'error';
@@ -536,7 +412,7 @@ function note(text, action, run) {
   if (action) n.append(el('button', { textContent: action, onclick: run }));
 }
 function hover(node, it) {
-  const set = v => () => { if (it.hot === v) return; it.hot = v; it.node?.classList.toggle('hot', v); it.row?.classList.toggle('hot', v); redraw(); };
+  const set = v => () => { if (it.hot === v) return; it.hot = v; it.row?.classList.toggle('hot', v); if (it.plug) { it.plug.hot = v; it.plug.node.classList.toggle('hot', v); } redraw(); };
   node.addEventListener('mouseenter', set(true)); node.addEventListener('mouseleave', set(false));
   node.addEventListener('focusin', set(true)); node.addEventListener('focusout', set(false));
 }
@@ -557,26 +433,66 @@ function drawOrphans() {
   S.groups = [...by].map(([name, items]) => ({ name, items, size: sum(items), doubt: items.every(i => i.tag === 'NAME') }))
     .sort((a, b) => a.doubt - b.doubt || b.size - a.size);
   const list = $('#list');
-  if (!S.groups.length) return;
   const pick = (text, test) => el('button', { textContent: text, onclick: () => { if (S.phase !== 'choose') return; S.items.forEach(i => { i.on = test(i); }); refresh(); redraw(); } });
-  list.append(el('div', { className: 'picks' }, pick('Seleziona le sicure', i => i.tag === 'BID'), pick('Nessuna', () => false)));
+  const picks = el('div', { className: 'picks' });
+  if (S.groups.length) picks.append(pick('Seleziona le sicure', i => i.tag === 'BID'), pick('Nessuna', () => false));
+  I.button = el('button', { onclick: openIgnored }); picks.append(I.button); countIgnored();
+  list.append(picks);
   for (const g of S.groups) {
     g.box = el('input', { type: 'checkbox' });
     g.box.setAttribute('aria-label', g.name);
     g.box.onclick = e => { e.stopPropagation(); if (S.phase !== 'choose') { e.preventDefault(); return; } const v = !g.items.every(i => i.on); g.items.forEach(i => { i.on = v; }); refresh(); redraw(); };
-    const doubts = g.items.filter(i => i.tag === 'NAME').length;
-    const text = many(g.items.length, 'un elemento', 'elementi') + (g.doubt ? ', da controllare' : doubts ? `, ${doubts} da controllare` : '');
-    const d = el('details', {}, el('summary', {}, g.box, el('div', {}, el('strong', { textContent: g.name, title: g.name }), el('small', { textContent: text, className: g.doubt ? 'doubt' : '' })), el('em', { textContent: bytes(g.size) })));
+    g.note = el('small'); g.info = el('em');
+    const d = g.node = el('details', {}, el('summary', {}, g.box, el('div', {}, el('strong', { textContent: g.name, title: g.name }), g.note), g.info));
     for (const it of g.items) d.append(itemRow(it));
-    list.append(d);
+    g.all = el('button', { className: 'keep-all', textContent: 'Nessuno di questi è un resto', onclick: () => keep(g.items) });
+    d.append(g.all);
+    list.append(d); describe(g);
   }
 }
+function describe(g) {
+  const doubts = g.items.filter(i => i.tag === 'NAME').length;
+  g.size = g.items.reduce((t, i) => t + i.size, 0); g.doubt = doubts === g.items.length;
+  g.note.textContent = many(g.items.length, 'un elemento', 'elementi') + (g.doubt ? ', da controllare' : doubts ? `, ${doubts} da controllare` : '');
+  g.note.className = g.doubt ? 'doubt' : ''; g.info.textContent = bytes(g.size); g.all.hidden = g.items.length < 2;
+}
+/* File esclusi: la persona dice che non sono resti e non vengono più proposti */
+const I = { paths: [], button: null };
+function keep(items) {
+  if (S.phase !== 'choose') return;
+  items = [...items];
+  post('ignore', { add: items.map(i => i.path) });
+  for (const it of items) it.row.remove();
+  S.items = S.items.filter(i => !items.includes(i));
+  for (const g of S.groups) { g.items = g.items.filter(i => !items.includes(i)); if (g.items.length) describe(g); else g.node.remove(); }
+  S.groups = S.groups.filter(g => g.items.length);
+  $('#labels').replaceChildren(); makePlugs(); S.plugs.forEach(p => { p.born = 0; p.node.style.animation = 'none'; });
+  refresh(); redraw();
+}
+function countIgnored() { if (I.button) { I.button.hidden = !I.paths.length; I.button.textContent = `Esclusi (${I.paths.length})`; } }
+function openIgnored() { drawIgnored(); if (!$('#ignored').open) $('#ignored').showModal(); }
+function drawIgnored() {
+  $('#ignored-text').textContent = I.paths.length ? 'Non vengono più proposti fra i resti orfani. Se ne rimetti uno, ricompare dalla prossima ricerca.' : 'Nessun file escluso.';
+  $('#ignored-list').replaceChildren(...I.paths.map(p => el('div', { className: 'past' }, el('div', {}, el('strong', { textContent: labelOf(p) }), el('code', { textContent: tilde(p) })),
+    el('button', { className: 'quiet', textContent: 'Rimetti', onclick: e => { e.target.disabled = true; post('ignore', { remove: [p] }); } }))));
+}
+function ignored(m) {
+  if (m.ok === false) { note('Non riesco a salvare i file esclusi: alla prossima ricerca ricompariranno. ' + (m.log || '').split('\n').filter(l => l.startsWith('Errore: ')).map(l => l.slice(8)).join(' ')); return; }
+  I.paths = m.paths; countIgnored(); if ($('#ignored').open) drawIgnored();
+}
+$('#ignored-close').onclick = () => $('#ignored').close();
 function itemRow(it) {
   it.box = el('input', { type: 'checkbox' });
   it.box.onchange = () => toggle(it);
   it.info = el('em', { textContent: bytes(it.size) });
   const name = it.layer === 'top' ? it.path.split('/').pop() : labelOf(it.path);
   it.row = el('label', { className: 'item' }, it.box, el('div', {}, el('strong', { textContent: name }), el('code', { textContent: tilde(it.path) })), it.info);
+  // il percorso si seleziona e si copia, senza cambiare la spunta
+  it.row.querySelector('code').onclick = e => e.preventDefault();
+  if (orph()) {
+    const act = (text, run) => el('button', { type: 'button', textContent: text, onclick: e => { e.preventDefault(); run(); } });
+    it.row.children[1].append(el('p', { className: 'acts' }, act('Non è un resto', () => keep([it])), act('Mostra nel Finder', () => post('reveal', { path: it.path }))));
+  }
   hover(it.row, it);
   return it.row;
 }
@@ -600,7 +516,8 @@ function drawList() {
 function refresh() {
   const on = S.items.filter(i => i.on), roots = S.items.filter(i => i.layer !== 'top').length;
   const total = on.reduce((t, i) => t + i.size, 0);
-  for (const it of S.items) { it.box.checked = it.on; it.node?.setAttribute('aria-pressed', it.on); }
+  for (const it of S.items) { it.box.checked = it.on; }
+  for (const p of S.plugs || []) p.node.setAttribute('aria-pressed', p.items.some(i => i.on));
   for (const g of S.groups || []) { const n = g.items.filter(i => i.on).length; g.box.checked = n === g.items.length; g.box.indeterminate = n > 0 && n < g.items.length; }
   $('#summary').textContent = orph() ? (S.groups?.length ? `${many(S.groups.length, "Un'app che non hai più ha", 'app che non hai più hanno')} lasciato ${bytes(S.items.reduce((t, i) => t + i.size, 0))}.` : 'Non riconosco nessun resto di app eliminate.') : roots === 0 ? (gone_app() ? 'Nessuna traccia rimasta nel sistema.' : "Nessuna traccia nel sistema: c'è solo l'app.") : roots === 1 ? 'Una traccia nel sistema.' : `${roots} tracce nel sistema.`;
   if (S.running && !S.kill) note(`${S.app.name} è aperta. Salva il lavoro prima di continuare.`, 'Chiudila quando la elimini', () => { S.kill = true; refresh(); });
@@ -612,7 +529,7 @@ function refresh() {
   const btn = $('#pull');
   btn.classList.remove('calm');
   btn.disabled = !on.length || (S.running && !S.kill);
-  btn.querySelector('span').textContent = on.length ? `Estirpa ${bytes(total)}` : S.items.length ? 'Scegli cosa eliminare' : 'Niente da eliminare';
+  btn.querySelector('span').textContent = on.length ? `Elimina ${bytes(total)}` : S.items.length ? 'Scegli cosa eliminare' : 'Niente da eliminare';
   $('#hint').textContent = $('#trash').checked ? 'Tieni premuto. Tutto va nel Cestino, tranne cache e log.' : `Tieni premuto. ${gone_app() ? 'I' : "L'app va nel Cestino, i"} dati vengono cancellati per sempre.`;
   $('#keep-row').hidden = $('#trash-row').hidden = false;
 }
@@ -621,14 +538,14 @@ function refresh() {
 {
   const btn = $('#pull'); let t0 = 0, raf = 0;
   const HOLD = 1100;
-  const stop = () => { if (!t0) return; t0 = 0; cancelAnimationFrame(raf); btn.style.setProperty('--p', 0); S.charge = 0; };
+  const stop = () => { if (!t0) return; t0 = 0; cancelAnimationFrame(raf); btn.style.setProperty('--p', 0); S.charge = 0; if (S.phase === 'choose') refresh(); redraw(); };
   const step = now => {
     if (!t0) return;
     const p = Math.min(1, (now - t0) / HOLD);
-    btn.style.setProperty('--p', p); if (!calm) { S.charge = p; redraw(); }
+    btn.style.setProperty('--p', p); S.charge = Math.max(.001, p); redraw();
     if (p === 1) { stop(); pull(); } else raf = requestAnimationFrame(step);
   };
-  const start = () => { if (S.phase !== 'choose' || btn.disabled || t0) return; t0 = performance.now(); raf = requestAnimationFrame(step); };
+  const start = () => { if (S.phase !== 'choose' || btn.disabled || t0) return; t0 = performance.now(); btn.querySelector('span').textContent = 'Continua a tenere premuto'; $('#hint').textContent = 'Rilascia per annullare.'; raf = requestAnimationFrame(step); };
   btn.addEventListener('pointerdown', e => { if (e.button === 0) start(); });
   for (const ev of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) btn.addEventListener(ev, stop);
   btn.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) start(); } });
@@ -641,11 +558,11 @@ function pull() {
   S.phase = 'pull';
   S.freed = 0;
   $('#back').disabled = true; $('#back').hidden = true;
-  $('#pull').disabled = true; $('#pull span').textContent = 'Sto estirpando';
-  $('#keep-row').hidden = $('#trash-row').hidden = true; $('#hint').textContent = 'Non chiudere Estirpa.';
+  $('#pull').disabled = true; $('#pull span').textContent = 'Sto eliminando';
+  $('#keep-row').hidden = $('#trash-row').hidden = true; $('#hint').textContent = 'Non chiudere Nebula.';
   note('');
   S.items.forEach(i => { i.box.disabled = true; });
-  if (!calm) { S.charge = .22; redraw(); }
+  redraw();
   post('delete', { path: S.app.path, items: S.items.filter(i => i.on).map(i => i.path), kill: S.kill, keep: $('#keep').checked, trash: $('#trash').checked });
 }
 function progress([type, path]) {
@@ -654,7 +571,7 @@ function progress([type, path]) {
   if (!it) return;
   if (type === 'REMOVED' || type === 'TRASHED') {
     it.state = 'gone'; it.how = type; it.row.classList.add('ok'); it.info.textContent = type === 'TRASHED' ? 'Nel Cestino' : 'Cancellata';
-    it.node?.classList.add('gone'); shatter(it);
+    if (it.plug) { Stage.flash(S.plugs.indexOf(it.plug)); if (!alive(it.plug)) it.plug.node.classList.add('gone'); }
   } else if (type === 'FAILED' || type === 'PROTECTED') {
     it.state = 'bad'; it.row.classList.add('bad'); it.info.textContent = type === 'FAILED' ? 'Non rimossa' : 'Protetta';
   }
@@ -668,7 +585,7 @@ function finishPull(m) {
   const sum = how => S.items.filter(i => i.how === how).reduce((t, i) => t + i.size, 0);
   const gone = S.items.filter(i => i.state === 'gone'), left = S.items.filter(i => i.on && i.state !== 'gone');
   const app = S.items.find(i => i.tag === 'APP');
-  if (app ? app.state === 'gone' : gone.length) { disintegrate(); celebrate(bytes(gone.reduce((t, i) => t + i.size, 0))); $('#legend').hidden = !left.length; $('#back').hidden = true; }
+  if (app ? app.state === 'gone' : gone.length) { if (!left.length) celebrate(bytes(gone.reduce((t, i) => t + i.size, 0))); $('#back').hidden = true; }
   const cut = sum('REMOVED'), bin = sum('TRASHED');
   $('#panel h2').textContent = !gone.length ? 'Non eliminata' : left.length ? 'Eliminata in parte' : (gone_app() ? 'Resti eliminati' : `${S.app.name} eliminata`);
   $('#summary').textContent = [cut ? `Liberati ${bytes(cut)}.` : '', bin ? `${cut ? 'Altri ' : ''}${bytes(bin)} sono nel Cestino: svuotalo per liberarli.` : ''].filter(Boolean).join(' ') || 'Non è stato cancellato niente.';
@@ -683,7 +600,7 @@ function home() {
   if (S.phase === 'pull') return;
   if (S.phase === 'scan') post('cancelScan');
   const changed = S.phase === 'done';
-  S.phase = 'idle'; S.app = null; S.items = []; S.end = null; clearTimeout(finale); holo = []; dust = [];
+  S.phase = 'idle'; S.app = null; S.items = []; S.end = null; S.charge = 0; clearTimeout(finale);
   show('home');
   if (changed) post('list');
 }
@@ -695,7 +612,7 @@ const many = (n, one, more) => n === 1 ? one : `${n} ${more}`;
 function openHistory() { H.seen = null; post('history'); if (!$('#history').open) $('#history').showModal(); drawHistory(); }
 function drawHistory() {
   const text = $('#history-text');
-  if (H.id) text.textContent = 'Rimetto i file al loro posto. Non chiudere Estirpa.';
+  if (H.id) text.textContent = 'Rimetto i file al loro posto. Non chiudere Nebula.';
   else if (H.seen) text.textContent = H.seen;
   else text.textContent = H.rows.length ? 'Puoi annullare un\'eliminazione finché non svuoti il Cestino. Cache, log e permessi di privacy non tornano: l\'app li ricrea o li richiede.' : 'Non c\'è niente da ripristinare. Le prossime eliminazioni compariranno qui.';
   $('#history-close').disabled = !!H.id;
@@ -748,7 +665,7 @@ function accessState(m) {
 }
 
 /* ---------- Messaggi dall'app ---------- */
-window.estirpa = {
+window.nebula = {
   receive(m) {
     switch (m.type) {
       case 'apps': S.home = m.home; { const old = new Map(S.apps.map(a => [a.path, a])); const keep = current()?.path; S.apps = m.apps.map(a => ({ icon: old.get(a.path)?.icon, size: old.get(a.path)?.size, ...a })); buildWheel(keep); } break;
@@ -763,6 +680,7 @@ window.estirpa = {
         break;
       case 'progress': progress(m.row); break;
       case 'done': finishPull(m); break;
+      case 'ignored': ignored(m); break;
       case 'showHistory': openHistory(); break;
       case 'history': H.rows = m.rows.filter(r => r[0] === 'HIST').map(([, id, name, date, count, size]) => ({ id, name, date: +date, count: +count, size: +size })).sort((a, b) => b.date - a.date); drawHistory(); break;
       case 'restoreProgress': if (m.row[0] in (H.got || {})) H.got[m.row[0]]++; break;
@@ -776,12 +694,12 @@ window.estirpa = {
       }
       case 'access': accessState(m); break;
       case 'accessReset':
-        $('#access-state').textContent = m.ok ? 'Permesso azzerato. Ora apri le Impostazioni e aggiungi Estirpa con +.' : 'Non riesco ad azzerarlo. In Impostazioni togli Estirpa con − e aggiungila di nuovo con +.';
+        $('#access-state').textContent = m.ok ? 'Permesso azzerato. Ora apri le Impostazioni e aggiungi Nebula Cleaner con +.' : 'Non riesco ad azzerarlo. In Impostazioni togli Nebula Cleaner con − e aggiungila di nuovo con +.';
         break;
     }
   }
 };
-addEventListener('resize', () => { turn(); if (S.view === 'scan' && S.phase !== 'scan') layout(); redraw(); });
+addEventListener('resize', () => { turn(); redraw(); });
 addEventListener('keydown', e => {
   if (e.key === 'Escape' && !document.querySelector('dialog[open]') && S.view === 'scan') home();
   if (e.key === 'f' && (e.metaKey || e.ctrlKey) && S.view === 'home') { e.preventDefault(); $('#search').focus(); }
@@ -793,7 +711,8 @@ addEventListener('keydown', e => {
     if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { if (W.list.length) analyze(); else if (!$('#leftovers').hidden) $('#leftovers').click(); }
   }
 });
-addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('contextmenu', e => { if (!(e.target.closest('code, input') && (getSelection().toString() || e.target.closest('input')))) e.preventDefault(); });
 let saved = ''; try { saved = localStorage.getItem('vista') || ''; } catch {}
 setMode(saved === 'comb');
+Stage.load(redraw);
 post('ready');

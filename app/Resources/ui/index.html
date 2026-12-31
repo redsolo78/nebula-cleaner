@@ -2,12 +2,14 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<title>Estirpa</title>
+<title>Nebula</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-view="home">
 <canvas id="stage" aria-hidden="true"></canvas>
+<div id="shade" aria-hidden="true"></div>
+<div id="brand" aria-hidden="true">Nebula</div>
 
 <main id="home">
   <header>
@@ -34,8 +36,8 @@
 
 <main id="scan" hidden>
   <button id="back" class="quiet">Tutte le app</button>
+  <canvas id="lines" aria-hidden="true"></canvas>
   <div id="labels"></div>
-  <p id="legend">Anello interno: la tua Libreria<br>Anello esterno: Libreria di sistema</p>
   <aside id="panel" aria-live="polite">
     <h2></h2>
     <p id="summary"></p>
@@ -61,26 +63,40 @@
   <div class="row"><button id="history-close" class="quiet">Chiudi</button></div>
 </dialog>
 
+<dialog id="ignored">
+  <h2>File esclusi</h2>
+  <p id="ignored-text"></p>
+  <div id="ignored-list"></div>
+  <div class="row"><button id="ignored-close" class="quiet">Chiudi</button></div>
+</dialog>
+
 <dialog id="access">
   <h2>Serve un permesso</h2>
   <p>macOS lascia cancellare i dati delle app solo a chi ha l'Accesso completo al disco. Lo puoi dare soltanto tu.</p>
   <ol>
-    <li>Apri le Impostazioni, premi <b>+</b> e scegli Estirpa.</li>
+    <li>Apri le Impostazioni, premi <b>+</b> e scegli Nebula Cleaner.</li>
     <li>Se macOS propone <b>Esci e riapri</b>, accetta: ritrovi questa app già aperta.</li>
   </ol>
   <p id="access-state">In attesa del permesso</p>
   <div class="row">
     <button id="open-settings" class="solid">Apri le Impostazioni</button>
-    <button id="reveal-self" class="quiet">Mostra Estirpa nel Finder</button>
+    <button id="reveal-self" class="quiet">Mostra Nebula nel Finder</button>
   </div>
   <div class="row">
-    <button id="relaunch" class="link">L'ho attivato, riapri Estirpa</button>
+    <button id="relaunch" class="link">L'ho attivato, riapri Nebula</button>
     <button id="access-cancel" class="link">Annulla</button>
   </div>
   <div class="row">
     <button id="access-reset" class="link">Risulta attiva ma non funziona? Azzera il permesso</button>
   </div>
 </dialog>
+<script src="scene/vuota.js"></script>
+<script src="scene/notte.js"></script>
+<script src="scene/ambra.js"></script>
+<script src="scene/luci.js"></script>
+<script src="scene/vicino.js"></script>
+<script src="scene/vicinoluci.js"></script>
+<script src="palco.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>
